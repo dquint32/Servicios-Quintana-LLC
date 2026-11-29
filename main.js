@@ -328,7 +328,7 @@ const translations = {
         notary_s5:    "Ayuda con pasaportes de EE. UU.: preparo los formularios DS-11/DS-82 y lo acompaño a la oficina de correos o a la oficina del secretario del condado",
         notary_s6: "Envío de documentos notariados o apostillados a todo el mundo: tarifas fijas desde $25, con rastreo. <a href=\"#document-shipping\">Ver precios de envío</a>",
         notary_price: "Notarizaciones de <strong>$10–$15</strong> por acto. Cualquier tarifa de desplazamiento se cotiza por escrito antes de la cita.",
-        notary_cta:   "Servicios notariales y de pasaporte",
+        notary_cta:   "Notarizaciones y pasaportes",
 
         dmv_h3:    "Ayuda con el DMV de Colorado",
         dmv_intro: "Si el DMV le parece complicado, yo preparo los documentos y, cuando hace falta, voy en persona por usted.",

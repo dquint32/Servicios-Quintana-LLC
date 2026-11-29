@@ -1299,3 +1299,21 @@ body.is-scrolling #back-to-top.visible {
 .ship-offer strong { color: var(--heading); }
 .ship-know-heading { font-size: 1.05rem; color: var(--heading); margin: 1.25rem 0 0.6rem; }
 .ship-know li .fas { flex-shrink: 0; margin-top: 0.38rem; color: var(--accent-text); width: 1rem; text-align: center; }
+
+/* Service cards: line up head, intro, list, price note and button across cards,
+   so the price notes start at the same height and every button is the same size. */
+@supports (grid-template-rows: subgrid) {
+    .service-card {
+        display: grid;
+        grid-row: span 5;
+        grid-template-rows: subgrid;
+        row-gap: 1rem;
+    }
+    .service-card .price-line { margin-top: 0; align-self: stretch; }
+}
+.service-card .btn-card {
+    align-self: stretch;
+    justify-content: center;
+    text-align: center;
+    text-wrap: balance;
+}
