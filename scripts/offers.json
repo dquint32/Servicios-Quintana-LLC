@@ -65,7 +65,7 @@
         "@type": "Service",
         "name": "International Shipping Help",
         "alternateName": "Ayuda con Envíos Internacionales",
-        "description": "Help shipping clothes, gifts, and care packages to El Salvador, Guatemala, Honduras, Venezuela, and more at discounted commercial rates. Free do-it-yourself guide in English and Spanish, or we do it for you. Postage is charged at exact cost.",
+        "description": "I handle your package for you, within the US or abroad: I pack it (or check it packed), fill out the customs forms, compare carriers for the best label price, and send a tracking link you can follow. Clothes, gifts and personal items to El Salvador, Guatemala, Honduras, Venezuela and anywhere else. Free do-it-yourself guide in English and Spanish. Postage is charged at exact cost. Returning clients get $5 off their next shipment, plus $5 off for each new client they refer (off the service fee, never postage). No batteries, medicine, food, liquids, perfumes, aerosols, alcohol, cash, or items the destination country prohibits.",
         "areaServed": "Denver Metro, Colorado",
         "hasOfferCatalog": {
           "@type": "OfferCatalog",
@@ -79,7 +79,7 @@
             },
             {
               "@type": "Offer",
-              "name": "DIY with our free guide",
+              "name": "DIY with my free guide",
               "price": "0",
               "priceCurrency": "USD"
             },
@@ -90,27 +90,27 @@
             },
             {
               "@type": "Offer",
-              "name": "Assisted label (we help you buy your own label on your account)",
+              "name": "Assisted label (I help you buy your own label on your account)",
               "price": "10",
               "priceCurrency": "USD"
             },
             {
               "@type": "Offer",
-              "name": "Label service (we buy and print the label for you)",
+              "name": "Shipping Label Service (I Buy & Print the Label)",
               "price": "12",
               "priceCurrency": "USD",
               "description": "$12 plus postage at exact cost"
             },
             {
               "@type": "Offer",
-              "name": "Drop-off to USPS, UPS, or FedEx",
+              "name": "Package drop-off at USPS, UPS, or FedEx (box brought open, checked and sealed)",
               "price": "15",
               "priceCurrency": "USD",
               "description": "Per package"
             },
             {
               "@type": "Offer",
-              "name": "Full service (we do everything and drop it off)",
+              "name": "International Shipping Full Service (I Do Everything & Drop It Off)",
               "price": "25",
               "priceCurrency": "USD",
               "description": "$25 plus postage at exact cost"

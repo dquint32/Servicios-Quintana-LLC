@@ -1,10 +1,10 @@
 Servicios Quintana LLC
-Trusted. Mobile. Bilingual. Servicios Quintana LLC is a Colorado-based professional services entity operating at the intersection of document authentication, government navigation, and digital strategy. We bridge the gap between community needs and regulatory compliance through our specialized brands.
+Trusted. Mobile. Bilingual. Servicios Quintana LLC is a Colorado-based professional services entity operating at the intersection of document authentication, government navigation, and digital strategy. I bridge the gap between community needs and regulatory compliance through my specialized brands.
 
-🏛️ Our Brands
+🏛️ My Brands
 Ayuda DMV
 Administrative Support & Documentation
-Specialized assistance for Spanish speakers navigating Colorado DMV requirements. We simplify bureaucracy for the community through expert document preparation and logistics.
+Specialized assistance for Spanish speakers navigating Colorado DMV requirements. I simplify bureaucracy for the community through expert document preparation and logistics.
 
 Core Services: Title transfers, registration, license applications, and VIN verifications.
 
@@ -12,7 +12,7 @@ Compliance: Certified translations designed to meet the strict submission requir
 
 Quintana Notary & Signing
 Mobile Document Authentication
-Professional, mobile, and bilingual notary services for real estate closures, affidavits, and powers of attorney. We bring the office to your door across the Denver Metro area.
+Professional, mobile, and bilingual notary services for real estate closures, affidavits, and powers of attorney. I bring the office to your door across the Denver Metro area.
 
 Compliance: All acts strictly adhere to C.R.S. Title 24, Article 21 with state-mandated fee caps.
 
@@ -35,7 +35,7 @@ Entity Structure: Servicios Quintana LLC is a registered entity in the State of 
 
 Trade Names: "Ayuda DMV", "David Quintana Dev", and "Quintana Notary & Signing" are registered trade names (DBAs) of Servicios Quintana LLC.
 
-Affiliation: We are an independent support service and are not affiliated with the Colorado DMV, USCIS, or any other government agency.
+Affiliation: I run an independent support service and are not affiliated with the Colorado DMV, USCIS, or any other government agency.
 
 🛠️ Technology Stack
 The projects in this repository utilize:

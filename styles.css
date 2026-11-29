@@ -1293,3 +1293,9 @@ body.is-scrolling #back-to-top.visible {
     #float-lang, #back-to-top, .navbar { display: none; }
     .card { opacity: 1; transform: none; box-shadow: none; }
 }
+
+/* Shipping: returning-client offer and "Before you ship" notes */
+.ship-offer { font-style: normal; color: var(--text-2) !important; margin-top: 0.75rem; }
+.ship-offer strong { color: var(--heading); }
+.ship-know-heading { font-size: 1.05rem; color: var(--heading); margin: 1.25rem 0 0.6rem; }
+.ship-know li .fas { flex-shrink: 0; margin-top: 0.38rem; color: var(--accent-text); width: 1rem; text-align: center; }
