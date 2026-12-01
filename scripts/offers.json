@@ -65,7 +65,7 @@
         "@type": "Service",
         "name": "International Shipping Help",
         "alternateName": "Ayuda con Envíos Internacionales",
-        "description": "I handle your package for you, within the US or abroad: I pack it (or check it packed), fill out the customs forms, compare carriers for the best label price, and send a tracking link you can follow. Clothes, gifts and personal items to El Salvador, Guatemala, Honduras, Venezuela and anywhere else. Free do-it-yourself guide in English and Spanish. Postage is charged at exact cost. Returning clients get $5 off their next shipment, plus $5 off for each new client they refer (off the service fee, never postage). No batteries, medicine, food, liquids, perfumes, aerosols, alcohol, cash, or items the destination country prohibits.",
+        "description": "I handle your package for you, within the US or abroad: you bring the box open (the box and packing materials are yours and aren't included), I check what goes in, you confirm the contents, and I seal it; then I fill out the customs forms, compare carriers for the best label price, and send a tracking link you can follow. Clothes, gifts and personal items to El Salvador, Guatemala, Honduras, Venezuela and anywhere else. Free do-it-yourself guide in English and Spanish. All services by appointment only (no walk-ins). Postage is charged at exact cost. Returning clients get $5 off their next shipment, plus $5 off for each new client they refer, on any service of $15 or more (off the service fee, never postage). No batteries, medicine, food, liquids, perfumes, aerosols, alcohol, cash, or items the destination country prohibits.",
         "areaServed": "Denver Metro, Colorado",
         "hasOfferCatalog": {
           "@type": "OfferCatalog",
@@ -96,24 +96,31 @@
             },
             {
               "@type": "Offer",
-              "name": "Shipping Label Service (I Buy & Print the Label)",
-              "price": "12",
+              "name": "Shipping Label Service (I buy & print the label)",
+              "price": "15",
               "priceCurrency": "USD",
-              "description": "$12 plus postage at exact cost"
+              "description": "$15 plus postage at exact cost"
             },
             {
               "@type": "Offer",
               "name": "Package drop-off at USPS, UPS, or FedEx (box brought open, checked and sealed)",
-              "price": "15",
+              "price": "20",
               "priceCurrency": "USD",
-              "description": "Per package"
+              "description": "$20, plus $5 per extra package"
             },
             {
               "@type": "Offer",
-              "name": "International Shipping Full Service (I Do Everything & Drop It Off)",
+              "name": "Domestic Shipping Full Service (I do everything & drop it off)",
               "price": "25",
               "priceCurrency": "USD",
               "description": "$25 plus postage at exact cost"
+            },
+            {
+              "@type": "Offer",
+              "name": "International Shipping Full Service (I do everything, customs forms & drop it off)",
+              "price": "35",
+              "priceCurrency": "USD",
+              "description": "$35 plus postage at exact cost"
             }
           ]
         }
@@ -125,7 +132,7 @@
         "@type": "Service",
         "name": "Document Shipping for Notarized & Apostilled Papers",
         "alternateName": "Envío de Documentos Notariados y Apostillados",
-        "description": "Flat-rate domestic and international shipping of notarized and apostilled documents via DHL, FedEx, or UPS, with packaging, customs paperwork, and tracking included. Denver Metro courier service available.",
+        "description": "Domestic (flat rate) and international ($25 handling fee plus the label at exact cost) shipping of notarized and apostilled documents via DHL, FedEx, or UPS, with packaging, customs paperwork, and tracking included. Denver Metro courier service available.",
         "areaServed": "Denver Metro, Colorado",
         "hasOfferCatalog": {
           "@type": "OfferCatalog",
@@ -145,27 +152,10 @@
             },
             {
               "@type": "Offer",
-              "name": "International: Canada & Mexico",
-              "price": "85",
-              "priceCurrency": "USD"
-            },
-            {
-              "@type": "Offer",
-              "name": "International: UK & Europe",
-              "price": "115",
-              "priceCurrency": "USD"
-            },
-            {
-              "@type": "Offer",
-              "name": "International: Latin America, Asia & Pacific",
-              "price": "130",
-              "priceCurrency": "USD"
-            },
-            {
-              "@type": "Offer",
-              "name": "International: Middle East, Africa & remote destinations",
-              "price": "150",
-              "priceCurrency": "USD"
+              "name": "International (any country)",
+              "price": "25",
+              "priceCurrency": "USD",
+              "description": "$25 handling fee per packet plus the shipping label at exact cost"
             },
             {
               "@type": "Offer",
