@@ -276,7 +276,7 @@ const translations = {
         a11y_legalinfo:   "Legal Information",
         a11y_top:         "Back to top of page",
         alt_hero:         "David Quintana, owner of Servicios Quintana LLC",
-        alt_about:        "David Quintana, owner of Servicios Quintana LLC, seated in a navy suit",
+        alt_about:        "David Quintana, owner of Servicios Quintana LLC, smiling in glasses and a navy patterned shirt",
         alt_logo:         "Servicios Quintana LLC — Multiservicios · Community · Innovation · Trust",
 
         // ── MISC ──
@@ -551,7 +551,7 @@ const translations = {
         a11y_legalinfo:   "Información legal",
         a11y_top:         "Volver al inicio de la página",
         alt_hero:         "David Quintana, dueño de Servicios Quintana LLC",
-        alt_about:        "David Quintana, dueño de Servicios Quintana LLC, sentado con un traje azul marino",
+        alt_about:        "David Quintana, dueño de Servicios Quintana LLC, sonriendo, con lentes y camisa azul marino estampada",
         alt_logo:         "Servicios Quintana LLC — Multiservicios · Comunidad · Innovación · Confianza",
 
         // ── MISC ──
