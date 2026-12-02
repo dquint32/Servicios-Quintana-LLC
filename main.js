@@ -448,7 +448,7 @@ const translations = {
         biz_sub:    "Separado de mis servicios para clientes particulares. Cada servicio tiene su propio sitio con todos los detalles y precios.",
 
         b2b_h3:    "Apoyo notarial para bufetes de abogados, compañías de títulos (title companies) y empleadores",
-        b2b_intro: "Trabajo notarial subcontratado para compañías de títulos, bufetes de abogados, empleadores y otros notarios, con precio por escrito y factura a nombre de su empresa.",
+        b2b_intro: "Trabajo notarial subcontratado para compañías de títulos, bufetes de abogados, empleadores y otros profesionales de notaría, con precio por escrito y factura a nombre de su empresa.",
         b2b_s1:    "<strong>Visitas al centro de detención de ICE en Aurora:</strong> visito a sus clientes detenidos como su representante legal autorizado. $150 por visita (viaje, autorización y la primera hora en el lugar), $25 por cada 30 min adicionales; no se paga nada antes de la visita.",
         b2b_s2:    "<strong>Firmas de títulos y bienes raíces:</strong> un paquete de hasta 30 páginas por $125, con impresión, escaneos cifrados y entrega en FedEx/UPS.",
         b2b_s3:    "<strong>Trámites de apostilla:</strong> $85 por correo o $115 con recogida, hasta 3 documentos; las cuotas del Estado se cobran al costo.",
