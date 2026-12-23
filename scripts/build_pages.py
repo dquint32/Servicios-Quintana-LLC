@@ -49,7 +49,7 @@ ORG_DESC = {
     "es": ("Servicios Quintana LLC es el negocio bilingüe (español/inglés) de David Quintana en Denver, Colorado, "
            "atendido por su dueño: servicios notariales móviles, trámite de apostillas, ayuda con el DMV de "
            "Colorado, transferencias de título de otros estados, traducciones certificadas de español a inglés, "
-           "ayuda con envíos internacionales, apoyo notarial para empresas y sitios web bilingües. Solo con cita "
+           "paquetería internacional, apoyo notarial para empresas y sitios web bilingües. Solo con cita "
            "previa; todo precio se da por escrito antes de la cita."),
 }
 

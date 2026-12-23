@@ -287,12 +287,12 @@ const translations = {
     es: {
         // ── PAGE ──
         meta_title: "Servicios Notariales Bilingües, DMV y Traducciones en Denver | Servicios Quintana",
-        meta_desc:  "Servicios notariales móviles, ayuda con el DMV, traducciones certificadas y envíos internacionales en Denver. En español o inglés. Precio por escrito antes de la cita.",
+        meta_desc:  "Servicios notariales móviles, ayuda con el DMV, traducciones certificadas y paquetería internacional en Denver. En español o inglés. Precio por escrito antes de la cita.",
 
         // ── NAV ──
         skip_link:    "Saltar al contenido principal",
         nav_services: "Servicios",
-        nav_shipping: "Envíos",
+        nav_shipping: "Paquetería",
         nav_hubs:     "Puntos de Encuentro",
         nav_business: "Para Empresas",
         nav_about:    "Sobre mí",
@@ -327,7 +327,7 @@ const translations = {
         // ── EVERYDAY SERVICES ──
         services_h2:   "Ayuda para personas y familias",
         services_sub:  "Trámites del día a día, explicados con claridad y hechos correctamente. Cada servicio tiene su propia página con todos los detalles.",
-        services_also: "¿Va a enviar un paquete a su familia en otro país? Vea Ayuda con Envíos Internacionales",
+        services_also: "¿Va a mandar un paquete a su familia en otro país? Vea Paquetería Internacional",
 
         notary_h3:    "Servicios notariales móviles y firmas",
         notary_intro: "Voy a su casa u oficina, o me reúno con usted en un Punto de Encuentro Comunitario, para notarizar sus documentos en español o en inglés.",
@@ -359,9 +359,9 @@ const translations = {
         trans_price: "Entrega urgente disponible. Primero recibe su cotización por escrito.",
         trans_cta:   "Pedir cotización de traducción",
 
-        // ── AYUDA CON ENVÍOS INTERNACIONALES ──
-        ship_h2:             "Ayuda con Envíos Internacionales",
-        ship_sub:            "Yo me encargo de su paquete, dentro de EE. UU. o al extranjero: ropa, regalos y artículos personales a El Salvador, Guatemala, Honduras, Venezuela y cualquier otro país. La caja y los materiales de empaque los pone usted y no están incluidos: usted trae la caja abierta, yo reviso lo que va adentro, usted confirma lo que lleva y yo la cierro. Luego lleno los formularios de aduana, comparo empresas de envío para conseguir la etiqueta al mejor precio y le mando un enlace de rastreo para que siga su paquete.",
+        // ── PAQUETERÍA INTERNACIONAL ──
+        ship_h2:             "Paquetería Internacional",
+        ship_sub:            "Yo me encargo de su paquete, dentro de EE. UU. o al extranjero: ropa, regalos y artículos personales a El Salvador, Guatemala, Honduras, Venezuela y cualquier otro país. La caja y los materiales de empaque los pone usted y no están incluidos: usted trae la caja abierta, yo reviso lo que va adentro, usted confirma lo que lleva y yo la cierro. Luego lleno los formularios de aduana, comparo empresas de envío para conseguir la etiqueta al mejor precio y le mando un enlace de rastreo para que siga su paquete. Solo manejo paquetes y documentos; no hago envíos de dinero.",
         ship_body:           "¿Prefiere hacerlo usted mismo? Mi guía gratuita le explica cada paso.",
         ship_guide_cta:      "Descargar la guía gratuita (PDF)",
         ship_guide_alt:      "English guide (PDF)",
@@ -493,7 +493,7 @@ const translations = {
         faq_q6:  "¿Qué métodos de pago acepta?",
         faq_a6:  "Acepto efectivo, Venmo, Zelle, transferencia bancaria (ACH) y tarjeta de crédito o débito. Los pagos con tarjeta de crédito tienen un recargo de procesamiento del 2%; las tarjetas de débito no tienen recargo; no hay recargo por efectivo, Venmo, Zelle ni transferencia bancaria. Aviso requerido por Colorado: Para cubrir el costo de procesar una transacción con tarjeta de crédito o de cargo, y conforme a la sección 5-2-212 de los Estatutos Revisados de Colorado, un vendedor o arrendador puede imponer un recargo de procesamiento por un monto que no exceda el 2% del pago total realizado por bienes o servicios comprados o arrendados con tarjeta de crédito o de cargo. Un vendedor o arrendador no impondrá un recargo de procesamiento a los pagos realizados en efectivo, con cheque o con tarjeta de débito, ni al canje de una tarjeta de regalo. Se requiere pago por adelantado para confirmar citas (las visitas al centro de ICE se pagan después de la visita). Si cancela o cambia su cita con 24 horas o más de aviso, lo que pagó queda como saldo a favor en su cuenta (no vence); con menos aviso o si no se presenta, me quedo con el depósito que aparece en su factura y el resto es saldo a favor; si yo cancelo, le devuelvo todo. Siempre recibirá una cotización exacta por escrito antes de que su cita sea confirmada.",
         faq_q7:  "¿Puede enviar mi paquete por mí?",
-        faq_a7:  "Sí, dentro de EE. UU. o al extranjero. El Servicio completo de envío dentro de EE. UU. cuesta $25 + costo de envío, y el Servicio completo de envío internacional cuesta $35 + costo de envío. La caja y los materiales de empaque los pone usted y no están incluidos: usted trae la caja abierta, yo reviso lo que va adentro, usted confirma lo que lleva y yo la cierro. Luego lleno los formularios de aduana (en envíos internacionales), comparo empresas de envío para conseguir la etiqueta al mejor precio, compro e imprimo la etiqueta, lo llevo a la paquetería y le mando un enlace de rastreo. El costo de envío se cobra exactamente a lo que me cuesta. Solo con cita previa.",
+        faq_a7:  "Sí, dentro de EE. UU. o al extranjero. El Servicio completo de envío dentro de EE. UU. cuesta $25 + costo de envío, y el Servicio completo de envío internacional cuesta $35 + costo de envío. La caja y los materiales de empaque los pone usted y no están incluidos: usted trae la caja abierta, yo reviso lo que va adentro, usted confirma lo que lleva y yo la cierro. Luego lleno los formularios de aduana (en envíos internacionales), comparo empresas de envío para conseguir la etiqueta al mejor precio, compro e imprimo la etiqueta, lo llevo a la paquetería y le mando un enlace de rastreo. El costo de envío se cobra exactamente a lo que me cuesta. Solo con cita previa. Solo manejo paquetes y documentos; no hago envíos de dinero.",
         faq_q8:  "¿Qué necesito traer?",
         faq_a8:  "Sus artículos en una caja abierta (necesito ver lo que va adentro, y usted confirma lo que lleva), y los datos del destinatario: nombre completo, número de teléfono, dirección completa con un punto de referencia y su número de identificación (por ejemplo, DUI en El Salvador, DPI en Guatemala, DNI en Honduras, Cédula en Venezuela). Para darle un precio exacto antes de venir, mándeme el peso con todo adentro (con una báscula de baño, pésese sin la caja, luego cargando la caja, y reste: 160 lb − 148 lb = 12 lb) y las medidas de la caja cerrada: largo × ancho × alto, en pulgadas, redondeando hacia arriba. Las paqueterías cobran también por el tamaño de la caja, no solo por el peso.",
         faq_q9:  "¿Usted paga los impuestos de aduana?",
