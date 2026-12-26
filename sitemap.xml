@@ -37,4 +37,18 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://serviciosquintana.com/es/paises-apostilla/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://serviciosquintana.com/apostille-countries/"/>
   </url>
+  <url>
+    <loc>https://serviciosquintana.com/legalization/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://serviciosquintana.com/legalization/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://serviciosquintana.com/es/legalizacion/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://serviciosquintana.com/legalization/"/>
+  </url>
+  <url>
+    <loc>https://serviciosquintana.com/es/legalizacion/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://serviciosquintana.com/legalization/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://serviciosquintana.com/es/legalizacion/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://serviciosquintana.com/legalization/"/>
+  </url>
 </urlset>

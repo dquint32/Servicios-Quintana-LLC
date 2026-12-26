@@ -75,3 +75,10 @@ python scripts/build_pages.py
 ```
 python scripts/build_apostille_pages.py
 ```
+
+## Legalization guide
+`legalization/index.html` and `es/legalizacion/index.html` are **generated** by `scripts/build_legalization_pages.py` (steps and country notes are in that script). After editing it, run:
+
+```
+python scripts/build_legalization_pages.py
+```
