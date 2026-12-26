@@ -68,3 +68,10 @@ python scripts/build_pages.py
 ```
 
 - Business facts for the schema (service areas, hours, profile links for `sameAs`) are at the top of `scripts/build_pages.py`; prices for the schema are in `scripts/offers.json`.
+
+## Apostille country guide
+`apostille-countries/index.html` (English) and `es/paises-apostilla/index.html` (Spanish) are **generated** from the country list in `scripts/build_apostille_pages.py`. To update them, check the official HCCH status table (https://www.hcch.net/en/instruments/conventions/status-table/?cid=41), edit the list and the `CHECKED` date in that script, then run:
+
+```
+python scripts/build_apostille_pages.py
+```

@@ -23,4 +23,18 @@
     <loc>https://serviciosquintana.com/Guia-Envios-Internacionales-Servicios-Quintana-ES.pdf</loc>
     <lastmod>2026-11-03</lastmod>
   </url>
+  <url>
+    <loc>https://serviciosquintana.com/apostille-countries/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://serviciosquintana.com/apostille-countries/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://serviciosquintana.com/es/paises-apostilla/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://serviciosquintana.com/apostille-countries/"/>
+  </url>
+  <url>
+    <loc>https://serviciosquintana.com/es/paises-apostilla/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://serviciosquintana.com/apostille-countries/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://serviciosquintana.com/es/paises-apostilla/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://serviciosquintana.com/apostille-countries/"/>
+  </url>
 </urlset>

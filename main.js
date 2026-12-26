@@ -11,8 +11,8 @@
 const translations = {
     en: {
         // ── PAGE (title + description; the /es/ page has these baked in) ──
-        meta_title: "Bilingual Notary, DMV Help &amp; Translation in Denver | Servicios Quintana",
-        meta_desc:  "Bilingual mobile notary, DMV help, certified translation and shipping help in Denver. English or Spanish. Your price in writing first.",
+        meta_title: "Bilingual Notary, Apostille &amp; Translation in Denver | Se Habla Espa\u00f1ol",
+        meta_desc:  "Bilingual (English/Spanish) mobile notary, apostilles, DMV help, certified Spanish–English translation and package shipping in Denver. Se habla español. Your price in writing first.",
 
         // ── NAV ──
         skip_link:    "Skip to main content",
@@ -57,7 +57,7 @@ const translations = {
         notary_h3:    "Mobile notary &amp; signings",
         notary_intro: "I come to your home or office, or meet you at a Community Hub, to notarize your documents in English or Spanish.",
         notary_s1:    "Standard notarizations: acknowledgments, oaths and affirmations, copy certifications",
-        notary_s2:    "Apostilles through the Colorado Secretary of State",
+        notary_s2:    "Apostilles through the Colorado Secretary of State, for all 129 countries that accept them. <a href=\"/apostille-countries/\">See which countries accept apostilles</a>",
         notary_s3:    "Loan signings for refinances, purchases and HELOCs",
         notary_s4:    "Airport notary at DIA: $95 flat with parking included, plus $10 per signature",
         notary_s5:    "U.S. passport help: I prepare DS-11/DS-82 forms and go with you to the post office or clerk's office",
@@ -286,8 +286,8 @@ const translations = {
 
     es: {
         // ── PAGE ──
-        meta_title: "Servicios Notariales Bilingües, DMV y Traducciones en Denver | Servicios Quintana",
-        meta_desc:  "Servicios notariales móviles, ayuda con el DMV, traducciones certificadas y paquetería internacional en Denver. En español o inglés. Precio por escrito antes de la cita.",
+        meta_title: "Notary Public en Español, Apostillas y DMV en Denver | Servicios Quintana",
+        meta_desc:  "Servicios notariales en español e inglés en Denver: Notary Public móvil, apostillas, ayuda con el DMV, traducción certificada y paquetería internacional. Precio por escrito antes de la cita.",
 
         // ── NAV ──
         skip_link:    "Saltar al contenido principal",
@@ -332,7 +332,7 @@ const translations = {
         notary_h3:    "Servicios notariales móviles y firmas",
         notary_intro: "Voy a su casa u oficina, o me reúno con usted en un Punto de Encuentro Comunitario, para notarizar sus documentos en español o en inglés.",
         notary_s1:    "Notarizaciones estándar: reconocimientos de firma, juramentos y afirmaciones, certificación de copias",
-        notary_s2:    "Apostillas a través de la Secretaría de Estado de Colorado",
+        notary_s2:    "Apostillas a través de la Secretaría de Estado de Colorado, para los 129 países que las aceptan. <a href=\"/es/paises-apostilla/\">Vea qué países aceptan la apostilla</a>",
         notary_s3:    "Firmas de préstamos hipotecarios: refinanciamientos, compras de vivienda y líneas de crédito HELOC",
         notary_s4:    "Servicio notarial en el aeropuerto (DIA): tarifa fija de $95 con estacionamiento incluido, más $10 por firma",
         notary_s5:    "Ayuda con pasaportes de EE. UU.: preparo los formularios DS-11/DS-82 y lo acompaño a la oficina de correos o a la oficina del secretario del condado",
