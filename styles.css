@@ -628,6 +628,12 @@ main > .section + .section { border-top: 1px solid var(--border); }
     gap: 1.5rem;
 }
 .service-card { border-top: 4px solid var(--accent); }
+/* Free guides (apostille countries + legalization) */
+.guide-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; max-width: 980px; margin: 0 auto; }
+.guide-grid .service-card-head h3 { margin: 0; }
+.guide-cta { margin-top: auto; }
+.guide-cta .btn { white-space: normal; }
+.footer-h--guides { margin-top: 1.25rem; }
 
 .service-also {
     display: flex;
@@ -1235,6 +1241,7 @@ body.is-scrolling #back-to-top.visible {
     .hero-promises { grid-template-columns: 1fr; }
 
     .service-grid,
+    .guide-grid,
     .biz-grid,
     .translation-layout,
     .shipping-layout,
