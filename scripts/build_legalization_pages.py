@@ -249,6 +249,9 @@ T = {
 def build(lang):
     t = T[lang]
     other = "es" if lang == "en" else "en"
+    cite_head, cite_note, cite_html = ap.citations(lang, extra=[
+        (f'{c[lang]["name"]}: {"official legalization page" if lang == "en" else "página oficial de legalización"}.', c["link"])
+        for c in sorted(COUNTRIES, key=lambda c: ap.fold(c[lang]["name"]))])
     url = BASE + t["path"]
     countries = sorted(COUNTRIES, key=lambda c: ap.fold(c[lang]["name"]))
 
@@ -275,7 +278,7 @@ def build(lang):
     exc_html = "\n".join(f"                    <li>{x}</li>" for x in t["exceptions"])
     cards = "\n".join(
         f'''                    <article class="lg-card" id="{c["id"]}">
-                        <h3>{esc(c[lang]["name"])}</h3>
+                        <h3><a href="{ap.page_href(c["en"]["name"], lang)}">{esc(c[lang]["name"])}</a></h3>
                         <p><strong>{t["where"]}:</strong> {esc(c[lang]["where"])}</p>
                         <p><strong>{t["notes"]}:</strong> {esc(c[lang]["notes"])}</p>
                         <p><a href="{c["link"]}" target="_blank" rel="noopener noreferrer">{t["official"]} <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a></p>
@@ -363,8 +366,14 @@ def build(lang):
         .lg-cta {{ display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1rem; }}
         .lg-faq {{ display: grid; gap: 0.75rem; max-width: 860px; }}
         .lg-src {{ font-size: 0.925rem; }}
-        .lg-src ul {{ padding-left: 1.2rem; line-height: 1.8; }}
-        .ap-foot {{ padding: 2rem 0 3rem; border-top: 1px solid var(--border); font-size: 0.85rem; color: var(--muted); line-height: 1.6; }}
+        .lg-asof {{ font-size: 0.9rem; color: var(--muted); }}
+        .ap-cite {{ line-height: 1.6; color: var(--text-2); padding-left: 1.4rem; max-width: 900px; }}
+        .ap-cite li {{ margin-bottom: 0.5rem; }}
+        .lg-card h3 a {{ color: inherit; text-decoration: underline; text-decoration-color: var(--border-strong); text-underline-offset: 4px; }}
+        .lg-card h3 a:hover {{ color: var(--accent-text); }}
+        .ap-foot {{ padding: 2rem 0 3rem; font-size: 0.85rem; line-height: 1.6; color: var(--band-text); }}
+        .ap-foot a, .ap-foot strong {{ color: inherit; }}
+        .ap-foot a {{ text-decoration: underline; }}
         .ap-foot p {{ margin: 0 0 0.75rem; }}
         @media (max-width: 760px) {{
             .lg-grid {{ grid-template-columns: minmax(0, 1fr); }}
@@ -401,6 +410,7 @@ def build(lang):
                 <p class="eyebrow">{esc(t["eyebrow"])}</p>
                 <h1>{esc(t["h1"])}</h1>
                 <p class="lg-lead">{esc(t["lead"])}</p>
+                <p class="lg-asof"><i class="fas fa-scale-balanced" aria-hidden="true"></i> {"Current as of" if lang == "en" else "Vigente al"} {CHECKED[lang]}. <a href="#lg-src">{"See sources" if lang == "en" else "Ver fuentes"}</a></p>
                 <p class="lg-check">{t["check"]} <a href="{t["apostille"]}">{t["check_link"]}</a></p>
             </div>
         </header>
@@ -467,12 +477,10 @@ def build(lang):
 
         <section class="lg-block lg-src" aria-labelledby="lg-src">
             <div class="container">
-                <h2 id="lg-src">{t["src_h2"]}</h2>
+                <h2 id="lg-src">{cite_head}</h2>
+                <p class="lg-asof">{esc(cite_note)}</p>
+                {cite_html}
                 <p>{t["src_p"]}</p>
-                <ul>
-                    <li><a href="{LINKS["co_sos"]}" target="_blank" rel="noopener noreferrer">{t["src_co"]}</a></li>
-                    <li><a href="{LINKS["dos"]}" target="_blank" rel="noopener noreferrer">{t["src_dos"]}</a></li>
-                </ul>
             </div>
         </section>
     </main>

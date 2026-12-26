@@ -190,7 +190,19 @@
         .ap-who li { margin-bottom: 0.6rem; }
         .ap-faq { display: grid; gap: 0.75rem; max-width: 860px; }
         .ap-src { font-size: 0.925rem; }
-        .ap-foot { padding: 2rem 0 3rem; border-top: 1px solid var(--border); font-size: 0.85rem; color: var(--muted); line-height: 1.6; }
+        .ap-asof { font-size: 0.9rem; color: var(--muted); margin: 0 0 1rem; }
+        .ap-asof .fas { color: var(--accent-text); margin-right: 0.3rem; }
+        .ap-cite { line-height: 1.6; color: var(--text-2); padding-left: 1.4rem; max-width: 900px; }
+        .ap-cite li { margin-bottom: 0.5rem; }
+        .ap-answer { font-size: 1.1rem; font-weight: 600; color: var(--heading); padding: 0.9rem 1.1rem; border-left: 4px solid var(--accent); background: var(--surface); border-radius: var(--radius); max-width: 800px; margin: 0 0 1rem; }
+        .ap-answer a { font-weight: 500; margin-left: 0.4rem; }
+        .ap-list a { color: inherit; text-decoration: underline; text-decoration-color: var(--border-strong); text-underline-offset: 3px; }
+        .ap-list a:hover { color: var(--accent-text); }
+        .ap-chips a { color: inherit; text-decoration: none; }
+        .ap-chips a:hover { color: var(--accent-text); }
+        .ap-foot { padding: 2rem 0 3rem; font-size: 0.85rem; line-height: 1.6; color: var(--band-text); }
+        .ap-foot a, .ap-foot strong { color: inherit; }
+        .ap-foot a { text-decoration: underline; }
         .ap-foot p { margin: 0 0 0.75rem; }
         @media (max-width: 760px) {
             .ap-qa { grid-template-columns: minmax(0, 1fr); }
@@ -232,6 +244,7 @@
                     <div><h3><i class="fas fa-building-columns" aria-hidden="true"></i>Your country is not on the list</h3><p>You usually need a certificate of authentication plus legalization by that country's embassy or consulate. <a href="/legalization/">See the legalization steps</a>.</p></div>
                     <div><h3><i class="fas fa-phone" aria-hidden="true"></i>Either way, start with one call</h3><p>Tell me the document and the country. I'll tell you exactly what it needs and give you the full price in writing first.</p></div>
                 </div>
+                <p class="ap-asof"><i class="fas fa-scale-balanced" aria-hidden="true"></i> Current as of December 25, 2026, per the official HCCH status table. <a href="#ap-src">See sources</a></p>
                 <div class="ap-cta">
                     <a href="tel:+13035004122" class="btn btn-primary"><i class="fas fa-phone" aria-hidden="true"></i> Call or text 303-500-4122</a>
                     <a href="/#document-shipping" class="btn btn-secondary">See prices &amp; shipping</a>
@@ -244,24 +257,24 @@
                 <h2 id="ap-es">Spanish-speaking countries</h2>
                 <p>These countries all accept apostilles, so no consulate visit is needed:</p>
                 <ul class="ap-chips ap-chips--yes">
-                    <li>Argentina</li>
-                    <li>Bolivia</li>
-                    <li>Chile</li>
-                    <li>Colombia</li>
-                    <li>Costa Rica</li>
-                    <li>Dominican Republic</li>
-                    <li>Ecuador</li>
-                    <li>El Salvador</li>
-                    <li>Guatemala</li>
-                    <li>Honduras</li>
-                    <li>Mexico</li>
-                    <li>Nicaragua</li>
-                    <li>Panama</li>
-                    <li>Paraguay</li>
-                    <li>Peru</li>
-                    <li>Spain</li>
-                    <li>Uruguay</li>
-                    <li>Venezuela</li>
+                    <li><a href="/apostille-countries/argentina/">Argentina</a></li>
+                    <li><a href="/apostille-countries/bolivia/">Bolivia</a></li>
+                    <li><a href="/apostille-countries/chile/">Chile</a></li>
+                    <li><a href="/apostille-countries/colombia/">Colombia</a></li>
+                    <li><a href="/apostille-countries/costa-rica/">Costa Rica</a></li>
+                    <li><a href="/apostille-countries/dominican-republic/">Dominican Republic</a></li>
+                    <li><a href="/apostille-countries/ecuador/">Ecuador</a></li>
+                    <li><a href="/apostille-countries/el-salvador/">El Salvador</a></li>
+                    <li><a href="/apostille-countries/guatemala/">Guatemala</a></li>
+                    <li><a href="/apostille-countries/honduras/">Honduras</a></li>
+                    <li><a href="/apostille-countries/mexico/">Mexico</a></li>
+                    <li><a href="/apostille-countries/nicaragua/">Nicaragua</a></li>
+                    <li><a href="/apostille-countries/panama/">Panama</a></li>
+                    <li><a href="/apostille-countries/paraguay/">Paraguay</a></li>
+                    <li><a href="/apostille-countries/peru/">Peru</a></li>
+                    <li><a href="/apostille-countries/spain/">Spain</a></li>
+                    <li><a href="/apostille-countries/uruguay/">Uruguay</a></li>
+                    <li><a href="/apostille-countries/venezuela/">Venezuela</a></li>
                 </ul>
                 <p class="ap-callout"><strong>Not on the list:</strong> Cuba and Equatorial Guinea. Documents for these countries need consular legalization instead. <a href="/legalization/">How legalization works</a>.</p>
             </div>
@@ -275,137 +288,138 @@
                     <input id="ap-q" type="search" placeholder="Type a country, for example Mexico" autocomplete="off" aria-describedby="ap-count">
                 </div>
                 <p class="ap-count" id="ap-count" aria-live="polite">129 of 129 countries</p>
+                <p class="ap-answer" id="ap-ans" role="status" hidden></p>
                 <p class="ap-callout ap-none" id="ap-none">Not found. Check the spelling, or your country may not accept apostilles. Call or text me and I'll confirm what it requires.</p>
                 <ul class="ap-list" id="ap-list">
-                    <li class="ap-item" data-s="albania albania"><i class="fas fa-check" aria-hidden="true"></i> <span>Albania</span></li>
-                    <li class="ap-item" data-s="algeria argelia"><i class="fas fa-check" aria-hidden="true"></i> <span>Algeria</span> <span class="ap-note">New: since July 9, 2026</span></li>
-                    <li class="ap-item" data-s="andorra andorra"><i class="fas fa-check" aria-hidden="true"></i> <span>Andorra</span></li>
-                    <li class="ap-item" data-s="antigua and barbuda antigua y barbuda"><i class="fas fa-check" aria-hidden="true"></i> <span>Antigua and Barbuda</span></li>
-                    <li class="ap-item" data-s="argentina argentina"><i class="fas fa-check" aria-hidden="true"></i> <span>Argentina</span></li>
-                    <li class="ap-item" data-s="armenia armenia"><i class="fas fa-check" aria-hidden="true"></i> <span>Armenia</span></li>
-                    <li class="ap-item" data-s="australia australia"><i class="fas fa-check" aria-hidden="true"></i> <span>Australia</span></li>
-                    <li class="ap-item" data-s="austria austria"><i class="fas fa-check" aria-hidden="true"></i> <span>Austria</span></li>
-                    <li class="ap-item" data-s="azerbaijan azerbaiyan"><i class="fas fa-check" aria-hidden="true"></i> <span>Azerbaijan</span></li>
-                    <li class="ap-item" data-s="bahamas bahamas"><i class="fas fa-check" aria-hidden="true"></i> <span>Bahamas</span></li>
-                    <li class="ap-item" data-s="bahrain barein"><i class="fas fa-check" aria-hidden="true"></i> <span>Bahrain</span></li>
-                    <li class="ap-item" data-s="bangladesh banglades"><i class="fas fa-check" aria-hidden="true"></i> <span>Bangladesh</span></li>
-                    <li class="ap-item" data-s="barbados barbados"><i class="fas fa-check" aria-hidden="true"></i> <span>Barbados</span></li>
-                    <li class="ap-item" data-s="belarus bielorrusia"><i class="fas fa-check" aria-hidden="true"></i> <span>Belarus</span></li>
-                    <li class="ap-item" data-s="belgium belgica"><i class="fas fa-check" aria-hidden="true"></i> <span>Belgium</span></li>
-                    <li class="ap-item" data-s="belize belice"><i class="fas fa-check" aria-hidden="true"></i> <span>Belize</span></li>
-                    <li class="ap-item" data-s="bolivia bolivia"><i class="fas fa-check" aria-hidden="true"></i> <span>Bolivia</span></li>
-                    <li class="ap-item" data-s="bosnia and herzegovina bosnia y herzegovina"><i class="fas fa-check" aria-hidden="true"></i> <span>Bosnia and Herzegovina</span></li>
-                    <li class="ap-item" data-s="botswana botsuana"><i class="fas fa-check" aria-hidden="true"></i> <span>Botswana</span></li>
-                    <li class="ap-item" data-s="brazil brasil"><i class="fas fa-check" aria-hidden="true"></i> <span>Brazil</span></li>
-                    <li class="ap-item" data-s="brunei brunei"><i class="fas fa-check" aria-hidden="true"></i> <span>Brunei</span></li>
-                    <li class="ap-item" data-s="bulgaria bulgaria"><i class="fas fa-check" aria-hidden="true"></i> <span>Bulgaria</span></li>
-                    <li class="ap-item" data-s="burundi burundi"><i class="fas fa-check" aria-hidden="true"></i> <span>Burundi</span></li>
-                    <li class="ap-item" data-s="cabo verde cabo verde"><i class="fas fa-check" aria-hidden="true"></i> <span>Cabo Verde</span></li>
-                    <li class="ap-item" data-s="canada canada"><i class="fas fa-check" aria-hidden="true"></i> <span>Canada</span></li>
-                    <li class="ap-item" data-s="chile chile"><i class="fas fa-check" aria-hidden="true"></i> <span>Chile</span></li>
-                    <li class="ap-item" data-s="china (including hong kong and macao) china (incluye hong kong y macao)"><i class="fas fa-check" aria-hidden="true"></i> <span>China (including Hong Kong and Macao)</span></li>
-                    <li class="ap-item" data-s="colombia colombia"><i class="fas fa-check" aria-hidden="true"></i> <span>Colombia</span></li>
-                    <li class="ap-item" data-s="cook islands islas cook"><i class="fas fa-check" aria-hidden="true"></i> <span>Cook Islands</span></li>
-                    <li class="ap-item" data-s="costa rica costa rica"><i class="fas fa-check" aria-hidden="true"></i> <span>Costa Rica</span></li>
-                    <li class="ap-item" data-s="croatia croacia"><i class="fas fa-check" aria-hidden="true"></i> <span>Croatia</span></li>
-                    <li class="ap-item" data-s="cyprus chipre"><i class="fas fa-check" aria-hidden="true"></i> <span>Cyprus</span></li>
-                    <li class="ap-item" data-s="czechia chequia"><i class="fas fa-check" aria-hidden="true"></i> <span>Czechia</span></li>
-                    <li class="ap-item" data-s="denmark dinamarca"><i class="fas fa-check" aria-hidden="true"></i> <span>Denmark</span></li>
-                    <li class="ap-item" data-s="dominica dominica"><i class="fas fa-check" aria-hidden="true"></i> <span>Dominica</span></li>
-                    <li class="ap-item" data-s="dominican republic republica dominicana"><i class="fas fa-check" aria-hidden="true"></i> <span>Dominican Republic</span></li>
-                    <li class="ap-item" data-s="ecuador ecuador"><i class="fas fa-check" aria-hidden="true"></i> <span>Ecuador</span></li>
-                    <li class="ap-item" data-s="el salvador el salvador"><i class="fas fa-check" aria-hidden="true"></i> <span>El Salvador</span></li>
-                    <li class="ap-item" data-s="estonia estonia"><i class="fas fa-check" aria-hidden="true"></i> <span>Estonia</span></li>
-                    <li class="ap-item" data-s="eswatini esuatini"><i class="fas fa-check" aria-hidden="true"></i> <span>Eswatini</span></li>
-                    <li class="ap-item" data-s="fiji fiyi"><i class="fas fa-check" aria-hidden="true"></i> <span>Fiji</span></li>
-                    <li class="ap-item" data-s="finland finlandia"><i class="fas fa-check" aria-hidden="true"></i> <span>Finland</span></li>
-                    <li class="ap-item" data-s="france francia"><i class="fas fa-check" aria-hidden="true"></i> <span>France</span></li>
-                    <li class="ap-item" data-s="georgia georgia"><i class="fas fa-check" aria-hidden="true"></i> <span>Georgia</span></li>
-                    <li class="ap-item" data-s="germany alemania"><i class="fas fa-check" aria-hidden="true"></i> <span>Germany</span></li>
-                    <li class="ap-item" data-s="greece grecia"><i class="fas fa-check" aria-hidden="true"></i> <span>Greece</span></li>
-                    <li class="ap-item" data-s="grenada granada"><i class="fas fa-check" aria-hidden="true"></i> <span>Grenada</span></li>
-                    <li class="ap-item" data-s="guatemala guatemala"><i class="fas fa-check" aria-hidden="true"></i> <span>Guatemala</span></li>
-                    <li class="ap-item" data-s="guyana guyana"><i class="fas fa-check" aria-hidden="true"></i> <span>Guyana</span></li>
-                    <li class="ap-item" data-s="honduras honduras"><i class="fas fa-check" aria-hidden="true"></i> <span>Honduras</span></li>
-                    <li class="ap-item" data-s="hungary hungria"><i class="fas fa-check" aria-hidden="true"></i> <span>Hungary</span></li>
-                    <li class="ap-item" data-s="iceland islandia"><i class="fas fa-check" aria-hidden="true"></i> <span>Iceland</span></li>
-                    <li class="ap-item" data-s="india india"><i class="fas fa-check" aria-hidden="true"></i> <span>India</span></li>
-                    <li class="ap-item" data-s="indonesia indonesia"><i class="fas fa-check" aria-hidden="true"></i> <span>Indonesia</span></li>
-                    <li class="ap-item" data-s="ireland irlanda"><i class="fas fa-check" aria-hidden="true"></i> <span>Ireland</span></li>
-                    <li class="ap-item" data-s="israel israel"><i class="fas fa-check" aria-hidden="true"></i> <span>Israel</span></li>
-                    <li class="ap-item" data-s="italy italia"><i class="fas fa-check" aria-hidden="true"></i> <span>Italy</span></li>
-                    <li class="ap-item" data-s="jamaica jamaica"><i class="fas fa-check" aria-hidden="true"></i> <span>Jamaica</span></li>
-                    <li class="ap-item" data-s="japan japon"><i class="fas fa-check" aria-hidden="true"></i> <span>Japan</span></li>
-                    <li class="ap-item" data-s="kazakhstan kazajistan"><i class="fas fa-check" aria-hidden="true"></i> <span>Kazakhstan</span></li>
-                    <li class="ap-item" data-s="kosovo kosovo"><i class="fas fa-check" aria-hidden="true"></i> <span>Kosovo</span></li>
-                    <li class="ap-item" data-s="kyrgyzstan kirguistan"><i class="fas fa-check" aria-hidden="true"></i> <span>Kyrgyzstan</span></li>
-                    <li class="ap-item" data-s="latvia letonia"><i class="fas fa-check" aria-hidden="true"></i> <span>Latvia</span></li>
-                    <li class="ap-item" data-s="lesotho lesoto"><i class="fas fa-check" aria-hidden="true"></i> <span>Lesotho</span></li>
-                    <li class="ap-item" data-s="liberia liberia"><i class="fas fa-check" aria-hidden="true"></i> <span>Liberia</span></li>
-                    <li class="ap-item" data-s="liechtenstein liechtenstein"><i class="fas fa-check" aria-hidden="true"></i> <span>Liechtenstein</span></li>
-                    <li class="ap-item" data-s="lithuania lituania"><i class="fas fa-check" aria-hidden="true"></i> <span>Lithuania</span></li>
-                    <li class="ap-item" data-s="luxembourg luxemburgo"><i class="fas fa-check" aria-hidden="true"></i> <span>Luxembourg</span></li>
-                    <li class="ap-item" data-s="malawi malaui"><i class="fas fa-check" aria-hidden="true"></i> <span>Malawi</span></li>
-                    <li class="ap-item" data-s="malta malta"><i class="fas fa-check" aria-hidden="true"></i> <span>Malta</span></li>
-                    <li class="ap-item" data-s="marshall islands islas marshall"><i class="fas fa-check" aria-hidden="true"></i> <span>Marshall Islands</span></li>
-                    <li class="ap-item" data-s="mauritius mauricio"><i class="fas fa-check" aria-hidden="true"></i> <span>Mauritius</span></li>
-                    <li class="ap-item" data-s="mexico mexico"><i class="fas fa-check" aria-hidden="true"></i> <span>Mexico</span></li>
-                    <li class="ap-item" data-s="moldova moldavia"><i class="fas fa-check" aria-hidden="true"></i> <span>Moldova</span></li>
-                    <li class="ap-item" data-s="monaco monaco"><i class="fas fa-check" aria-hidden="true"></i> <span>Monaco</span></li>
-                    <li class="ap-item" data-s="mongolia mongolia"><i class="fas fa-check" aria-hidden="true"></i> <span>Mongolia</span></li>
-                    <li class="ap-item" data-s="montenegro montenegro"><i class="fas fa-check" aria-hidden="true"></i> <span>Montenegro</span></li>
-                    <li class="ap-item" data-s="morocco marruecos"><i class="fas fa-check" aria-hidden="true"></i> <span>Morocco</span></li>
-                    <li class="ap-item" data-s="namibia namibia"><i class="fas fa-check" aria-hidden="true"></i> <span>Namibia</span></li>
-                    <li class="ap-item" data-s="netherlands (including aruba, curacao and sint maarten) paises bajos (incluye aruba, curazao y san martin)"><i class="fas fa-check" aria-hidden="true"></i> <span>Netherlands (including Aruba, Curaçao and Sint Maarten)</span></li>
-                    <li class="ap-item" data-s="new zealand nueva zelanda"><i class="fas fa-check" aria-hidden="true"></i> <span>New Zealand</span></li>
-                    <li class="ap-item" data-s="nicaragua nicaragua"><i class="fas fa-check" aria-hidden="true"></i> <span>Nicaragua</span></li>
-                    <li class="ap-item" data-s="niue niue"><i class="fas fa-check" aria-hidden="true"></i> <span>Niue</span></li>
-                    <li class="ap-item" data-s="north macedonia macedonia del norte"><i class="fas fa-check" aria-hidden="true"></i> <span>North Macedonia</span></li>
-                    <li class="ap-item" data-s="norway noruega"><i class="fas fa-check" aria-hidden="true"></i> <span>Norway</span></li>
-                    <li class="ap-item" data-s="oman oman"><i class="fas fa-check" aria-hidden="true"></i> <span>Oman</span></li>
-                    <li class="ap-item" data-s="pakistan pakistan"><i class="fas fa-check" aria-hidden="true"></i> <span>Pakistan</span></li>
-                    <li class="ap-item" data-s="palau palaos"><i class="fas fa-check" aria-hidden="true"></i> <span>Palau</span></li>
-                    <li class="ap-item" data-s="panama panama"><i class="fas fa-check" aria-hidden="true"></i> <span>Panama</span></li>
-                    <li class="ap-item" data-s="paraguay paraguay"><i class="fas fa-check" aria-hidden="true"></i> <span>Paraguay</span></li>
-                    <li class="ap-item" data-s="peru peru"><i class="fas fa-check" aria-hidden="true"></i> <span>Peru</span></li>
-                    <li class="ap-item" data-s="philippines filipinas"><i class="fas fa-check" aria-hidden="true"></i> <span>Philippines</span></li>
-                    <li class="ap-item" data-s="poland polonia"><i class="fas fa-check" aria-hidden="true"></i> <span>Poland</span></li>
-                    <li class="ap-item" data-s="portugal portugal"><i class="fas fa-check" aria-hidden="true"></i> <span>Portugal</span></li>
-                    <li class="ap-item" data-s="romania rumania"><i class="fas fa-check" aria-hidden="true"></i> <span>Romania</span></li>
-                    <li class="ap-item" data-s="russia rusia"><i class="fas fa-check" aria-hidden="true"></i> <span>Russia</span></li>
-                    <li class="ap-item" data-s="rwanda ruanda"><i class="fas fa-check" aria-hidden="true"></i> <span>Rwanda</span></li>
-                    <li class="ap-item" data-s="saint kitts and nevis san cristobal y nieves"><i class="fas fa-check" aria-hidden="true"></i> <span>Saint Kitts and Nevis</span></li>
-                    <li class="ap-item" data-s="saint lucia santa lucia"><i class="fas fa-check" aria-hidden="true"></i> <span>Saint Lucia</span></li>
-                    <li class="ap-item" data-s="saint vincent and the grenadines san vicente y las granadinas"><i class="fas fa-check" aria-hidden="true"></i> <span>Saint Vincent and the Grenadines</span></li>
-                    <li class="ap-item" data-s="samoa samoa"><i class="fas fa-check" aria-hidden="true"></i> <span>Samoa</span></li>
-                    <li class="ap-item" data-s="san marino san marino"><i class="fas fa-check" aria-hidden="true"></i> <span>San Marino</span></li>
-                    <li class="ap-item" data-s="sao tome and principe santo tome y principe"><i class="fas fa-check" aria-hidden="true"></i> <span>Sao Tome and Principe</span></li>
-                    <li class="ap-item" data-s="saudi arabia arabia saudita"><i class="fas fa-check" aria-hidden="true"></i> <span>Saudi Arabia</span></li>
-                    <li class="ap-item" data-s="senegal senegal"><i class="fas fa-check" aria-hidden="true"></i> <span>Senegal</span></li>
-                    <li class="ap-item" data-s="serbia serbia"><i class="fas fa-check" aria-hidden="true"></i> <span>Serbia</span></li>
-                    <li class="ap-item" data-s="seychelles seychelles"><i class="fas fa-check" aria-hidden="true"></i> <span>Seychelles</span></li>
-                    <li class="ap-item" data-s="singapore singapur"><i class="fas fa-check" aria-hidden="true"></i> <span>Singapore</span></li>
-                    <li class="ap-item" data-s="slovakia eslovaquia"><i class="fas fa-check" aria-hidden="true"></i> <span>Slovakia</span></li>
-                    <li class="ap-item" data-s="slovenia eslovenia"><i class="fas fa-check" aria-hidden="true"></i> <span>Slovenia</span></li>
-                    <li class="ap-item" data-s="south africa sudafrica"><i class="fas fa-check" aria-hidden="true"></i> <span>South Africa</span></li>
-                    <li class="ap-item" data-s="south korea corea del sur"><i class="fas fa-check" aria-hidden="true"></i> <span>South Korea</span></li>
-                    <li class="ap-item" data-s="spain espana"><i class="fas fa-check" aria-hidden="true"></i> <span>Spain</span></li>
-                    <li class="ap-item" data-s="suriname surinam"><i class="fas fa-check" aria-hidden="true"></i> <span>Suriname</span></li>
-                    <li class="ap-item" data-s="sweden suecia"><i class="fas fa-check" aria-hidden="true"></i> <span>Sweden</span></li>
-                    <li class="ap-item" data-s="switzerland suiza"><i class="fas fa-check" aria-hidden="true"></i> <span>Switzerland</span></li>
-                    <li class="ap-item" data-s="tajikistan tayikistan"><i class="fas fa-check" aria-hidden="true"></i> <span>Tajikistan</span></li>
-                    <li class="ap-item ap-item--soon" data-s="thailand tailandia"><i class="fas fa-check" aria-hidden="true"></i> <span>Thailand</span> <span class="ap-note">Starts February 28, 2027. Until then, legalization is still needed.</span></li>
-                    <li class="ap-item" data-s="tonga tonga"><i class="fas fa-check" aria-hidden="true"></i> <span>Tonga</span></li>
-                    <li class="ap-item" data-s="trinidad and tobago trinidad y tobago"><i class="fas fa-check" aria-hidden="true"></i> <span>Trinidad and Tobago</span></li>
-                    <li class="ap-item" data-s="tunisia tunez"><i class="fas fa-check" aria-hidden="true"></i> <span>Tunisia</span></li>
-                    <li class="ap-item" data-s="turkiye (turkey) turquia"><i class="fas fa-check" aria-hidden="true"></i> <span>Türkiye (Turkey)</span></li>
-                    <li class="ap-item" data-s="ukraine ucrania"><i class="fas fa-check" aria-hidden="true"></i> <span>Ukraine</span></li>
-                    <li class="ap-item" data-s="united kingdom reino unido"><i class="fas fa-check" aria-hidden="true"></i> <span>United Kingdom</span></li>
-                    <li class="ap-item" data-s="uruguay uruguay"><i class="fas fa-check" aria-hidden="true"></i> <span>Uruguay</span></li>
-                    <li class="ap-item" data-s="uzbekistan uzbekistan"><i class="fas fa-check" aria-hidden="true"></i> <span>Uzbekistan</span></li>
-                    <li class="ap-item" data-s="vanuatu vanuatu"><i class="fas fa-check" aria-hidden="true"></i> <span>Vanuatu</span></li>
-                    <li class="ap-item" data-s="venezuela venezuela"><i class="fas fa-check" aria-hidden="true"></i> <span>Venezuela</span></li>
-                    <li class="ap-item" data-s="vietnam vietnam"><i class="fas fa-check" aria-hidden="true"></i> <span>Vietnam</span> <span class="ap-note">New: since September 11, 2026</span></li>
+                    <li class="ap-item" data-s="albania albania" data-n="Albania"><i class="fas fa-check" aria-hidden="true"></i> <span>Albania</span></li>
+                    <li class="ap-item" data-s="algeria argelia" data-n="Algeria"><i class="fas fa-check" aria-hidden="true"></i> <span>Algeria</span> <span class="ap-note">New: since July 9, 2026</span></li>
+                    <li class="ap-item" data-s="andorra andorra" data-n="Andorra"><i class="fas fa-check" aria-hidden="true"></i> <span>Andorra</span></li>
+                    <li class="ap-item" data-s="antigua and barbuda antigua y barbuda" data-n="Antigua and Barbuda"><i class="fas fa-check" aria-hidden="true"></i> <span>Antigua and Barbuda</span></li>
+                    <li class="ap-item" data-s="argentina argentina" data-n="Argentina" data-h="/apostille-countries/argentina/"><i class="fas fa-check" aria-hidden="true"></i> <span><a href="/apostille-countries/argentina/">Argentina</a></span></li>
+                    <li class="ap-item" data-s="armenia armenia" data-n="Armenia"><i class="fas fa-check" aria-hidden="true"></i> <span>Armenia</span></li>
+                    <li class="ap-item" data-s="australia australia" data-n="Australia"><i class="fas fa-check" aria-hidden="true"></i> <span>Australia</span></li>
+                    <li class="ap-item" data-s="austria austria" data-n="Austria"><i class="fas fa-check" aria-hidden="true"></i> <span>Austria</span></li>
+                    <li class="ap-item" data-s="azerbaijan azerbaiyan" data-n="Azerbaijan"><i class="fas fa-check" aria-hidden="true"></i> <span>Azerbaijan</span></li>
+                    <li class="ap-item" data-s="bahamas bahamas" data-n="Bahamas"><i class="fas fa-check" aria-hidden="true"></i> <span>Bahamas</span></li>
+                    <li class="ap-item" data-s="bahrain barein" data-n="Bahrain"><i class="fas fa-check" aria-hidden="true"></i> <span>Bahrain</span></li>
+                    <li class="ap-item" data-s="bangladesh banglades" data-n="Bangladesh"><i class="fas fa-check" aria-hidden="true"></i> <span>Bangladesh</span></li>
+                    <li class="ap-item" data-s="barbados barbados" data-n="Barbados"><i class="fas fa-check" aria-hidden="true"></i> <span>Barbados</span></li>
+                    <li class="ap-item" data-s="belarus bielorrusia" data-n="Belarus"><i class="fas fa-check" aria-hidden="true"></i> <span>Belarus</span></li>
+                    <li class="ap-item" data-s="belgium belgica" data-n="Belgium"><i class="fas fa-check" aria-hidden="true"></i> <span>Belgium</span></li>
+                    <li class="ap-item" data-s="belize belice" data-n="Belize"><i class="fas fa-check" aria-hidden="true"></i> <span>Belize</span></li>
+                    <li class="ap-item" data-s="bolivia bolivia" data-n="Bolivia" data-h="/apostille-countries/bolivia/"><i class="fas fa-check" aria-hidden="true"></i> <span><a href="/apostille-countries/bolivia/">Bolivia</a></span></li>
+                    <li class="ap-item" data-s="bosnia and herzegovina bosnia y herzegovina" data-n="Bosnia and Herzegovina"><i class="fas fa-check" aria-hidden="true"></i> <span>Bosnia and Herzegovina</span></li>
+                    <li class="ap-item" data-s="botswana botsuana" data-n="Botswana"><i class="fas fa-check" aria-hidden="true"></i> <span>Botswana</span></li>
+                    <li class="ap-item" data-s="brazil brasil" data-n="Brazil"><i class="fas fa-check" aria-hidden="true"></i> <span>Brazil</span></li>
+                    <li class="ap-item" data-s="brunei brunei" data-n="Brunei"><i class="fas fa-check" aria-hidden="true"></i> <span>Brunei</span></li>
+                    <li class="ap-item" data-s="bulgaria bulgaria" data-n="Bulgaria"><i class="fas fa-check" aria-hidden="true"></i> <span>Bulgaria</span></li>
+                    <li class="ap-item" data-s="burundi burundi" data-n="Burundi"><i class="fas fa-check" aria-hidden="true"></i> <span>Burundi</span></li>
+                    <li class="ap-item" data-s="cabo verde cabo verde" data-n="Cabo Verde"><i class="fas fa-check" aria-hidden="true"></i> <span>Cabo Verde</span></li>
+                    <li class="ap-item" data-s="canada canada" data-n="Canada"><i class="fas fa-check" aria-hidden="true"></i> <span>Canada</span></li>
+                    <li class="ap-item" data-s="chile chile" data-n="Chile" data-h="/apostille-countries/chile/"><i class="fas fa-check" aria-hidden="true"></i> <span><a href="/apostille-countries/chile/">Chile</a></span></li>
+                    <li class="ap-item" data-s="china (including hong kong and macao) china (incluye hong kong y macao)" data-n="China (including Hong Kong and Macao)"><i class="fas fa-check" aria-hidden="true"></i> <span>China (including Hong Kong and Macao)</span></li>
+                    <li class="ap-item" data-s="colombia colombia" data-n="Colombia" data-h="/apostille-countries/colombia/"><i class="fas fa-check" aria-hidden="true"></i> <span><a href="/apostille-countries/colombia/">Colombia</a></span></li>
+                    <li class="ap-item" data-s="cook islands islas cook" data-n="Cook Islands"><i class="fas fa-check" aria-hidden="true"></i> <span>Cook Islands</span></li>
+                    <li class="ap-item" data-s="costa rica costa rica" data-n="Costa Rica" data-h="/apostille-countries/costa-rica/"><i class="fas fa-check" aria-hidden="true"></i> <span><a href="/apostille-countries/costa-rica/">Costa Rica</a></span></li>
+                    <li class="ap-item" data-s="croatia croacia" data-n="Croatia"><i class="fas fa-check" aria-hidden="true"></i> <span>Croatia</span></li>
+                    <li class="ap-item" data-s="cyprus chipre" data-n="Cyprus"><i class="fas fa-check" aria-hidden="true"></i> <span>Cyprus</span></li>
+                    <li class="ap-item" data-s="czechia chequia" data-n="Czechia"><i class="fas fa-check" aria-hidden="true"></i> <span>Czechia</span></li>
+                    <li class="ap-item" data-s="denmark dinamarca" data-n="Denmark"><i class="fas fa-check" aria-hidden="true"></i> <span>Denmark</span></li>
+                    <li class="ap-item" data-s="dominica dominica" data-n="Dominica"><i class="fas fa-check" aria-hidden="true"></i> <span>Dominica</span></li>
+                    <li class="ap-item" data-s="dominican republic republica dominicana" data-n="Dominican Republic" data-h="/apostille-countries/dominican-republic/"><i class="fas fa-check" aria-hidden="true"></i> <span><a href="/apostille-countries/dominican-republic/">Dominican Republic</a></span></li>
+                    <li class="ap-item" data-s="ecuador ecuador" data-n="Ecuador" data-h="/apostille-countries/ecuador/"><i class="fas fa-check" aria-hidden="true"></i> <span><a href="/apostille-countries/ecuador/">Ecuador</a></span></li>
+                    <li class="ap-item" data-s="el salvador el salvador" data-n="El Salvador" data-h="/apostille-countries/el-salvador/"><i class="fas fa-check" aria-hidden="true"></i> <span><a href="/apostille-countries/el-salvador/">El Salvador</a></span></li>
+                    <li class="ap-item" data-s="estonia estonia" data-n="Estonia"><i class="fas fa-check" aria-hidden="true"></i> <span>Estonia</span></li>
+                    <li class="ap-item" data-s="eswatini esuatini" data-n="Eswatini"><i class="fas fa-check" aria-hidden="true"></i> <span>Eswatini</span></li>
+                    <li class="ap-item" data-s="fiji fiyi" data-n="Fiji"><i class="fas fa-check" aria-hidden="true"></i> <span>Fiji</span></li>
+                    <li class="ap-item" data-s="finland finlandia" data-n="Finland"><i class="fas fa-check" aria-hidden="true"></i> <span>Finland</span></li>
+                    <li class="ap-item" data-s="france francia" data-n="France"><i class="fas fa-check" aria-hidden="true"></i> <span>France</span></li>
+                    <li class="ap-item" data-s="georgia georgia" data-n="Georgia"><i class="fas fa-check" aria-hidden="true"></i> <span>Georgia</span></li>
+                    <li class="ap-item" data-s="germany alemania" data-n="Germany"><i class="fas fa-check" aria-hidden="true"></i> <span>Germany</span></li>
+                    <li class="ap-item" data-s="greece grecia" data-n="Greece"><i class="fas fa-check" aria-hidden="true"></i> <span>Greece</span></li>
+                    <li class="ap-item" data-s="grenada granada" data-n="Grenada"><i class="fas fa-check" aria-hidden="true"></i> <span>Grenada</span></li>
+                    <li class="ap-item" data-s="guatemala guatemala" data-n="Guatemala" data-h="/apostille-countries/guatemala/"><i class="fas fa-check" aria-hidden="true"></i> <span><a href="/apostille-countries/guatemala/">Guatemala</a></span></li>
+                    <li class="ap-item" data-s="guyana guyana" data-n="Guyana"><i class="fas fa-check" aria-hidden="true"></i> <span>Guyana</span></li>
+                    <li class="ap-item" data-s="honduras honduras" data-n="Honduras" data-h="/apostille-countries/honduras/"><i class="fas fa-check" aria-hidden="true"></i> <span><a href="/apostille-countries/honduras/">Honduras</a></span></li>
+                    <li class="ap-item" data-s="hungary hungria" data-n="Hungary"><i class="fas fa-check" aria-hidden="true"></i> <span>Hungary</span></li>
+                    <li class="ap-item" data-s="iceland islandia" data-n="Iceland"><i class="fas fa-check" aria-hidden="true"></i> <span>Iceland</span></li>
+                    <li class="ap-item" data-s="india india" data-n="India"><i class="fas fa-check" aria-hidden="true"></i> <span>India</span></li>
+                    <li class="ap-item" data-s="indonesia indonesia" data-n="Indonesia"><i class="fas fa-check" aria-hidden="true"></i> <span>Indonesia</span></li>
+                    <li class="ap-item" data-s="ireland irlanda" data-n="Ireland"><i class="fas fa-check" aria-hidden="true"></i> <span>Ireland</span></li>
+                    <li class="ap-item" data-s="israel israel" data-n="Israel"><i class="fas fa-check" aria-hidden="true"></i> <span>Israel</span></li>
+                    <li class="ap-item" data-s="italy italia" data-n="Italy"><i class="fas fa-check" aria-hidden="true"></i> <span>Italy</span></li>
+                    <li class="ap-item" data-s="jamaica jamaica" data-n="Jamaica"><i class="fas fa-check" aria-hidden="true"></i> <span>Jamaica</span></li>
+                    <li class="ap-item" data-s="japan japon" data-n="Japan"><i class="fas fa-check" aria-hidden="true"></i> <span>Japan</span></li>
+                    <li class="ap-item" data-s="kazakhstan kazajistan" data-n="Kazakhstan"><i class="fas fa-check" aria-hidden="true"></i> <span>Kazakhstan</span></li>
+                    <li class="ap-item" data-s="kosovo kosovo" data-n="Kosovo"><i class="fas fa-check" aria-hidden="true"></i> <span>Kosovo</span></li>
+                    <li class="ap-item" data-s="kyrgyzstan kirguistan" data-n="Kyrgyzstan"><i class="fas fa-check" aria-hidden="true"></i> <span>Kyrgyzstan</span></li>
+                    <li class="ap-item" data-s="latvia letonia" data-n="Latvia"><i class="fas fa-check" aria-hidden="true"></i> <span>Latvia</span></li>
+                    <li class="ap-item" data-s="lesotho lesoto" data-n="Lesotho"><i class="fas fa-check" aria-hidden="true"></i> <span>Lesotho</span></li>
+                    <li class="ap-item" data-s="liberia liberia" data-n="Liberia"><i class="fas fa-check" aria-hidden="true"></i> <span>Liberia</span></li>
+                    <li class="ap-item" data-s="liechtenstein liechtenstein" data-n="Liechtenstein"><i class="fas fa-check" aria-hidden="true"></i> <span>Liechtenstein</span></li>
+                    <li class="ap-item" data-s="lithuania lituania" data-n="Lithuania"><i class="fas fa-check" aria-hidden="true"></i> <span>Lithuania</span></li>
+                    <li class="ap-item" data-s="luxembourg luxemburgo" data-n="Luxembourg"><i class="fas fa-check" aria-hidden="true"></i> <span>Luxembourg</span></li>
+                    <li class="ap-item" data-s="malawi malaui" data-n="Malawi"><i class="fas fa-check" aria-hidden="true"></i> <span>Malawi</span></li>
+                    <li class="ap-item" data-s="malta malta" data-n="Malta"><i class="fas fa-check" aria-hidden="true"></i> <span>Malta</span></li>
+                    <li class="ap-item" data-s="marshall islands islas marshall" data-n="Marshall Islands"><i class="fas fa-check" aria-hidden="true"></i> <span>Marshall Islands</span></li>
+                    <li class="ap-item" data-s="mauritius mauricio" data-n="Mauritius"><i class="fas fa-check" aria-hidden="true"></i> <span>Mauritius</span></li>
+                    <li class="ap-item" data-s="mexico mexico" data-n="Mexico" data-h="/apostille-countries/mexico/"><i class="fas fa-check" aria-hidden="true"></i> <span><a href="/apostille-countries/mexico/">Mexico</a></span></li>
+                    <li class="ap-item" data-s="moldova moldavia" data-n="Moldova"><i class="fas fa-check" aria-hidden="true"></i> <span>Moldova</span></li>
+                    <li class="ap-item" data-s="monaco monaco" data-n="Monaco"><i class="fas fa-check" aria-hidden="true"></i> <span>Monaco</span></li>
+                    <li class="ap-item" data-s="mongolia mongolia" data-n="Mongolia"><i class="fas fa-check" aria-hidden="true"></i> <span>Mongolia</span></li>
+                    <li class="ap-item" data-s="montenegro montenegro" data-n="Montenegro"><i class="fas fa-check" aria-hidden="true"></i> <span>Montenegro</span></li>
+                    <li class="ap-item" data-s="morocco marruecos" data-n="Morocco"><i class="fas fa-check" aria-hidden="true"></i> <span>Morocco</span></li>
+                    <li class="ap-item" data-s="namibia namibia" data-n="Namibia"><i class="fas fa-check" aria-hidden="true"></i> <span>Namibia</span></li>
+                    <li class="ap-item" data-s="netherlands (including aruba, curacao and sint maarten) paises bajos (incluye aruba, curazao y san martin)" data-n="Netherlands (including Aruba, Curaçao and Sint Maarten)"><i class="fas fa-check" aria-hidden="true"></i> <span>Netherlands (including Aruba, Curaçao and Sint Maarten)</span></li>
+                    <li class="ap-item" data-s="new zealand nueva zelanda" data-n="New Zealand"><i class="fas fa-check" aria-hidden="true"></i> <span>New Zealand</span></li>
+                    <li class="ap-item" data-s="nicaragua nicaragua" data-n="Nicaragua" data-h="/apostille-countries/nicaragua/"><i class="fas fa-check" aria-hidden="true"></i> <span><a href="/apostille-countries/nicaragua/">Nicaragua</a></span></li>
+                    <li class="ap-item" data-s="niue niue" data-n="Niue"><i class="fas fa-check" aria-hidden="true"></i> <span>Niue</span></li>
+                    <li class="ap-item" data-s="north macedonia macedonia del norte" data-n="North Macedonia"><i class="fas fa-check" aria-hidden="true"></i> <span>North Macedonia</span></li>
+                    <li class="ap-item" data-s="norway noruega" data-n="Norway"><i class="fas fa-check" aria-hidden="true"></i> <span>Norway</span></li>
+                    <li class="ap-item" data-s="oman oman" data-n="Oman"><i class="fas fa-check" aria-hidden="true"></i> <span>Oman</span></li>
+                    <li class="ap-item" data-s="pakistan pakistan" data-n="Pakistan"><i class="fas fa-check" aria-hidden="true"></i> <span>Pakistan</span></li>
+                    <li class="ap-item" data-s="palau palaos" data-n="Palau"><i class="fas fa-check" aria-hidden="true"></i> <span>Palau</span></li>
+                    <li class="ap-item" data-s="panama panama" data-n="Panama" data-h="/apostille-countries/panama/"><i class="fas fa-check" aria-hidden="true"></i> <span><a href="/apostille-countries/panama/">Panama</a></span></li>
+                    <li class="ap-item" data-s="paraguay paraguay" data-n="Paraguay" data-h="/apostille-countries/paraguay/"><i class="fas fa-check" aria-hidden="true"></i> <span><a href="/apostille-countries/paraguay/">Paraguay</a></span></li>
+                    <li class="ap-item" data-s="peru peru" data-n="Peru" data-h="/apostille-countries/peru/"><i class="fas fa-check" aria-hidden="true"></i> <span><a href="/apostille-countries/peru/">Peru</a></span></li>
+                    <li class="ap-item" data-s="philippines filipinas" data-n="Philippines"><i class="fas fa-check" aria-hidden="true"></i> <span>Philippines</span></li>
+                    <li class="ap-item" data-s="poland polonia" data-n="Poland"><i class="fas fa-check" aria-hidden="true"></i> <span>Poland</span></li>
+                    <li class="ap-item" data-s="portugal portugal" data-n="Portugal"><i class="fas fa-check" aria-hidden="true"></i> <span>Portugal</span></li>
+                    <li class="ap-item" data-s="romania rumania" data-n="Romania"><i class="fas fa-check" aria-hidden="true"></i> <span>Romania</span></li>
+                    <li class="ap-item" data-s="russia rusia" data-n="Russia"><i class="fas fa-check" aria-hidden="true"></i> <span>Russia</span></li>
+                    <li class="ap-item" data-s="rwanda ruanda" data-n="Rwanda"><i class="fas fa-check" aria-hidden="true"></i> <span>Rwanda</span></li>
+                    <li class="ap-item" data-s="saint kitts and nevis san cristobal y nieves" data-n="Saint Kitts and Nevis"><i class="fas fa-check" aria-hidden="true"></i> <span>Saint Kitts and Nevis</span></li>
+                    <li class="ap-item" data-s="saint lucia santa lucia" data-n="Saint Lucia"><i class="fas fa-check" aria-hidden="true"></i> <span>Saint Lucia</span></li>
+                    <li class="ap-item" data-s="saint vincent and the grenadines san vicente y las granadinas" data-n="Saint Vincent and the Grenadines"><i class="fas fa-check" aria-hidden="true"></i> <span>Saint Vincent and the Grenadines</span></li>
+                    <li class="ap-item" data-s="samoa samoa" data-n="Samoa"><i class="fas fa-check" aria-hidden="true"></i> <span>Samoa</span></li>
+                    <li class="ap-item" data-s="san marino san marino" data-n="San Marino"><i class="fas fa-check" aria-hidden="true"></i> <span>San Marino</span></li>
+                    <li class="ap-item" data-s="sao tome and principe santo tome y principe" data-n="Sao Tome and Principe"><i class="fas fa-check" aria-hidden="true"></i> <span>Sao Tome and Principe</span></li>
+                    <li class="ap-item" data-s="saudi arabia arabia saudita" data-n="Saudi Arabia"><i class="fas fa-check" aria-hidden="true"></i> <span>Saudi Arabia</span></li>
+                    <li class="ap-item" data-s="senegal senegal" data-n="Senegal"><i class="fas fa-check" aria-hidden="true"></i> <span>Senegal</span></li>
+                    <li class="ap-item" data-s="serbia serbia" data-n="Serbia"><i class="fas fa-check" aria-hidden="true"></i> <span>Serbia</span></li>
+                    <li class="ap-item" data-s="seychelles seychelles" data-n="Seychelles"><i class="fas fa-check" aria-hidden="true"></i> <span>Seychelles</span></li>
+                    <li class="ap-item" data-s="singapore singapur" data-n="Singapore"><i class="fas fa-check" aria-hidden="true"></i> <span>Singapore</span></li>
+                    <li class="ap-item" data-s="slovakia eslovaquia" data-n="Slovakia"><i class="fas fa-check" aria-hidden="true"></i> <span>Slovakia</span></li>
+                    <li class="ap-item" data-s="slovenia eslovenia" data-n="Slovenia"><i class="fas fa-check" aria-hidden="true"></i> <span>Slovenia</span></li>
+                    <li class="ap-item" data-s="south africa sudafrica" data-n="South Africa"><i class="fas fa-check" aria-hidden="true"></i> <span>South Africa</span></li>
+                    <li class="ap-item" data-s="south korea corea del sur" data-n="South Korea"><i class="fas fa-check" aria-hidden="true"></i> <span>South Korea</span></li>
+                    <li class="ap-item" data-s="spain espana" data-n="Spain" data-h="/apostille-countries/spain/"><i class="fas fa-check" aria-hidden="true"></i> <span><a href="/apostille-countries/spain/">Spain</a></span></li>
+                    <li class="ap-item" data-s="suriname surinam" data-n="Suriname"><i class="fas fa-check" aria-hidden="true"></i> <span>Suriname</span></li>
+                    <li class="ap-item" data-s="sweden suecia" data-n="Sweden"><i class="fas fa-check" aria-hidden="true"></i> <span>Sweden</span></li>
+                    <li class="ap-item" data-s="switzerland suiza" data-n="Switzerland"><i class="fas fa-check" aria-hidden="true"></i> <span>Switzerland</span></li>
+                    <li class="ap-item" data-s="tajikistan tayikistan" data-n="Tajikistan"><i class="fas fa-check" aria-hidden="true"></i> <span>Tajikistan</span></li>
+                    <li class="ap-item ap-item--soon" data-s="thailand tailandia" data-n="Thailand"><i class="fas fa-check" aria-hidden="true"></i> <span>Thailand</span> <span class="ap-note">Starts February 28, 2027. Until then, legalization is still needed.</span></li>
+                    <li class="ap-item" data-s="tonga tonga" data-n="Tonga"><i class="fas fa-check" aria-hidden="true"></i> <span>Tonga</span></li>
+                    <li class="ap-item" data-s="trinidad and tobago trinidad y tobago" data-n="Trinidad and Tobago"><i class="fas fa-check" aria-hidden="true"></i> <span>Trinidad and Tobago</span></li>
+                    <li class="ap-item" data-s="tunisia tunez" data-n="Tunisia"><i class="fas fa-check" aria-hidden="true"></i> <span>Tunisia</span></li>
+                    <li class="ap-item" data-s="turkiye (turkey) turquia" data-n="Türkiye (Turkey)"><i class="fas fa-check" aria-hidden="true"></i> <span>Türkiye (Turkey)</span></li>
+                    <li class="ap-item" data-s="ukraine ucrania" data-n="Ukraine"><i class="fas fa-check" aria-hidden="true"></i> <span>Ukraine</span></li>
+                    <li class="ap-item" data-s="united kingdom reino unido" data-n="United Kingdom"><i class="fas fa-check" aria-hidden="true"></i> <span>United Kingdom</span></li>
+                    <li class="ap-item" data-s="uruguay uruguay" data-n="Uruguay" data-h="/apostille-countries/uruguay/"><i class="fas fa-check" aria-hidden="true"></i> <span><a href="/apostille-countries/uruguay/">Uruguay</a></span></li>
+                    <li class="ap-item" data-s="uzbekistan uzbekistan" data-n="Uzbekistan"><i class="fas fa-check" aria-hidden="true"></i> <span>Uzbekistan</span></li>
+                    <li class="ap-item" data-s="vanuatu vanuatu" data-n="Vanuatu"><i class="fas fa-check" aria-hidden="true"></i> <span>Vanuatu</span></li>
+                    <li class="ap-item" data-s="venezuela venezuela" data-n="Venezuela" data-h="/apostille-countries/venezuela/"><i class="fas fa-check" aria-hidden="true"></i> <span><a href="/apostille-countries/venezuela/">Venezuela</a></span></li>
+                    <li class="ap-item" data-s="vietnam vietnam" data-n="Vietnam"><i class="fas fa-check" aria-hidden="true"></i> <span>Vietnam</span> <span class="ap-note">New: since September 11, 2026</span></li>
                 </ul>
             </div>
         </section>
@@ -440,14 +454,14 @@
                 <h2 id="ap-not">Common countries that don't accept apostilles</h2>
                 <p>These countries are not part of the Convention, so documents going there need authentication and embassy or consulate legalization instead of an apostille:</p>
                 <ul class="ap-chips ap-chips--no">
-                    <li>Cuba</li>
-                    <li>Equatorial Guinea</li>
-                    <li>Haiti</li>
-                    <li>Egypt</li>
-                    <li>Nigeria</li>
-                    <li>United Arab Emirates</li>
-                    <li>Qatar</li>
-                    <li>Kenya</li>
+                    <li><a href="/apostille-countries/cuba/">Cuba</a></li>
+                    <li><a href="/apostille-countries/equatorial-guinea/">Equatorial Guinea</a></li>
+                    <li><a href="/apostille-countries/haiti/">Haiti</a></li>
+                    <li><a href="/apostille-countries/egypt/">Egypt</a></li>
+                    <li><a href="/apostille-countries/nigeria/">Nigeria</a></li>
+                    <li><a href="/apostille-countries/united-arab-emirates/">United Arab Emirates</a></li>
+                    <li><a href="/apostille-countries/qatar/">Qatar</a></li>
+                    <li><a href="/apostille-countries/kenya/">Kenya</a></li>
                 </ul>
                 <p><a href="/legalization/"><strong>See the step-by-step legalization guide, with notes for each of these countries</strong></a>. The list of countries that don't accept apostilles is longer than this. If yours isn't in the search above, ask me.</p>
             </div>
@@ -501,9 +515,17 @@
 
         <section class="ap-block ap-src" aria-labelledby="ap-src">
             <div class="container">
-                <h2 id="ap-src">Source and disclaimer</h2>
+                <h2 id="ap-src">Sources</h2>
+                <p class="ap-asof">Information current as of December 25, 2026. Laws, fees and country rules can change; I confirm your destination's requirements before processing.</p>
+                <ol class="ap-cite">
+                    <li>Convention of 5 October 1961 Abolishing the Requirement of Legalisation for Foreign Public Documents (Hague Apostille Convention), 33 U.S.T. 883, 527 U.N.T.S. 189; in force for the United States since October 15, 1981.</li>
+                    <li>Hague Conference on Private International Law (HCCH), Status Table of the Apostille Convention, checked December 25, 2026. <a href="https://www.hcch.net/en/instruments/conventions/status-table/?cid=41" target="_blank" rel="noopener noreferrer">www.hcch.net</a></li>
+                    <li>Colo. Rev. Stat. § 24-21-534 (the Colorado Secretary of State may issue certificates or apostilles for notarial acts). <a href="https://leg.colorado.gov/sites/default/files/images/olls/crs2024-title-24.pdf" target="_blank" rel="noopener noreferrer">leg.colorado.gov</a></li>
+                    <li>Colorado Secretary of State, Apostilles and Authentications: one combined certificate of authentication since April 2, 2018. <a href="https://www.sos.state.co.us/pubs/apostilles/general.html" target="_blank" rel="noopener noreferrer">www.sos.state.co.us</a></li>
+                    <li>22 C.F.R. Part 131 (U.S. Department of State certificates of authentication). <a href="https://www.ecfr.gov/current/title-22/chapter-I/subchapter-N/part-131" target="_blank" rel="noopener noreferrer">www.ecfr.gov</a></li>
+                    <li>U.S. Department of State, Office of Authentications. <a href="https://travel.state.gov/content/travel/en/replace-certify-docs/authenticate-your-document.html" target="_blank" rel="noopener noreferrer">travel.state.gov</a></li>
+                </ol>
                 <p>Country list checked against the official status table of the Hague Conference on Private International Law (HCCH) on December 25, 2026. Countries join over time, and in rare cases one country objects to another's membership, so I confirm your destination before processing. Requirements are set by the office receiving your document. This page is general information, not legal advice.</p>
-                <p><a href="https://www.hcch.net/en/instruments/conventions/status-table/?cid=41" target="_blank" rel="noopener noreferrer">View the official HCCH status table <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a></p>
                 <div class="ap-cta">
                     <a href="tel:+13035004122" class="btn btn-primary"><i class="fas fa-phone" aria-hidden="true"></i> Call or text 303-500-4122</a>
                     <a href="/" class="btn btn-secondary">Back to all services</a>
@@ -531,18 +553,35 @@
         });
         var q = document.getElementById('ap-q'), items = document.querySelectorAll('#ap-list li'),
             count = document.getElementById('ap-count'), none = document.getElementById('ap-none'),
-            tpl = "{n} of {total} countries", total = items.length;
+            tpl = "{n} of {total} countries", total = items.length,
+            ans = document.getElementById('ap-ans'), yesTpl = "Yes. {name} accepts apostilles.",
+            moreTpl = "See what you need for {name}";
         var fold = function (s) { return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); };
-        if (q) q.addEventListener('input', function () {
-            var v = fold(q.value.trim()), n = 0;
+        var run = function (push) {
+            var raw = q.value.trim(), v = fold(raw), n = 0, last = null;
             items.forEach(function (li) {
                 var show = !v || li.getAttribute('data-s').indexOf(v) !== -1;
                 li.style.display = show ? '' : 'none';
-                if (show) n++;
+                if (show) { n++; last = li; }
             });
             count.textContent = tpl.replace('{n}', n).replace('{total}', total);
-            none.style.display = n ? 'none' : 'block';
-        });
+            none.style.display = (v && !n) ? 'block' : 'none';
+            if (v && n === 1) {
+                var name = last.getAttribute('data-n'), h = last.getAttribute('data-h');
+                ans.textContent = yesTpl.replace('{name}', name);
+                if (h) { var a = document.createElement('a'); a.href = h; a.textContent = moreTpl.replace('{name}', name) + ' →'; ans.appendChild(a); }
+                ans.hidden = false;
+            } else { ans.hidden = true; }
+            if (push && window.history && history.replaceState) {
+                var u = new URL(location.href);
+                if (raw) u.searchParams.set('q', raw); else u.searchParams.delete('q');
+                history.replaceState(null, '', u.pathname + u.search + u.hash);
+            }
+        };
+        if (q) {
+            q.addEventListener('input', function () { run(true); });
+            try { var start = new URLSearchParams(location.search).get('q'); if (start) { q.value = start; run(false); } } catch (e) {}
+        }
         try { localStorage.setItem('sqLang', 'en'); } catch (e) {}
     })();
     </script>

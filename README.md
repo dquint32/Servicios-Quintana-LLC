@@ -82,3 +82,12 @@ python scripts/build_apostille_pages.py
 ```
 python scripts/build_legalization_pages.py
 ```
+
+## Country answer pages
+One page per country (`apostille-countries/<country>/` and `es/paises-apostilla/<país>/`) is **generated** by `scripts/build_country_pages.py`, which also refreshes the country block in `sitemap.xml`. Which countries get a page is set in `MEMBER_PAGES` / `NONMEMBER_PAGES` in `scripts/build_apostille_pages.py`. When you re-check the HCCH table, update `CHECKED` in each script and run all three:
+
+```
+python scripts/build_apostille_pages.py
+python scripts/build_legalization_pages.py
+python scripts/build_country_pages.py
+```

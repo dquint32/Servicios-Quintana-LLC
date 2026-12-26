@@ -204,8 +204,14 @@
         .lg-cta { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1rem; }
         .lg-faq { display: grid; gap: 0.75rem; max-width: 860px; }
         .lg-src { font-size: 0.925rem; }
-        .lg-src ul { padding-left: 1.2rem; line-height: 1.8; }
-        .ap-foot { padding: 2rem 0 3rem; border-top: 1px solid var(--border); font-size: 0.85rem; color: var(--muted); line-height: 1.6; }
+        .lg-asof { font-size: 0.9rem; color: var(--muted); }
+        .ap-cite { line-height: 1.6; color: var(--text-2); padding-left: 1.4rem; max-width: 900px; }
+        .ap-cite li { margin-bottom: 0.5rem; }
+        .lg-card h3 a { color: inherit; text-decoration: underline; text-decoration-color: var(--border-strong); text-underline-offset: 4px; }
+        .lg-card h3 a:hover { color: var(--accent-text); }
+        .ap-foot { padding: 2rem 0 3rem; font-size: 0.85rem; line-height: 1.6; color: var(--band-text); }
+        .ap-foot a, .ap-foot strong { color: inherit; }
+        .ap-foot a { text-decoration: underline; }
         .ap-foot p { margin: 0 0 0.75rem; }
         @media (max-width: 760px) {
             .lg-grid { grid-template-columns: minmax(0, 1fr); }
@@ -242,6 +248,7 @@
                 <p class="eyebrow">Guía de legalización · Revisada el 25 de diciembre de 2026 · Español &amp; English</p>
                 <h1>Legalización de documentos para países que no aceptan la apostilla</h1>
                 <p class="lg-lead">Si su país no forma parte del Convenio de la Apostilla de La Haya, no aceptará una apostilla. En su lugar, el documento pasa por una cadena de certificaciones, y cada oficina confirma la anterior. Toma más tiempo, pero siempre sigue los mismos pasos básicos. Soy David Quintana, Notary Public bilingüe comisionado en Colorado, en Denver. Así funciona el proceso.</p>
+                <p class="lg-asof"><i class="fas fa-scale-balanced" aria-hidden="true"></i> Vigente al 25 de diciembre de 2026. <a href="#lg-src">Ver fuentes</a></p>
                 <p class="lg-check">¿No sabe si su país acepta la apostilla? <a href="/es/paises-apostilla/">Vea la lista de 129 países</a></p>
             </div>
         </header>
@@ -270,49 +277,49 @@
                 <p>Los países por los que más preguntan. Los requisitos cambian, así que siempre revise el enlace oficial antes de mandar algo.</p>
                 <div class="lg-grid">
                     <article class="lg-card" id="qatar">
-                        <h3>Catar</h3>
+                        <h3><a href="/es/paises-apostilla/catar/">Catar</a></h3>
                         <p><strong>Dónde:</strong> Embajada de Catar en Washington, D.C., o un consulado de Catar.</p>
                         <p><strong>Bueno saber:</strong> Por lo general necesita primero la Secretaría de Estado y el Departamento de Estado de EE. UU. Al llegar, es común que el Ministerio de Relaciones Exteriores de Catar vuelva a atestar el documento.</p>
                         <p><a href="https://www.mofa.gov.qa/en/consular-services/legalization" target="_blank" rel="noopener noreferrer">Página oficial <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a></p>
                     </article>
                     <article class="lg-card" id="cuba">
-                        <h3>Cuba</h3>
+                        <h3><a href="/es/paises-apostilla/cuba/">Cuba</a></h3>
                         <p><strong>Dónde:</strong> Consulado de Cuba (sección consular de la Embajada de Cuba en Washington, D.C.). Atiende a todo Estados Unidos.</p>
                         <p><strong>Bueno saber:</strong> Por lo general necesita primero el certificado de Colorado y la autenticación del Departamento de Estado de EE. UU. Es común que pidan traducción al español, y el trámite cubano puede pasar por el Ministerio de Relaciones Exteriores de Cuba, así que calcule más tiempo.</p>
                         <p><a href="https://misiones.cubaminrex.cu/en/usa/consular-services" target="_blank" rel="noopener noreferrer">Página oficial <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a></p>
                     </article>
                     <article class="lg-card" id="egypt">
-                        <h3>Egipto</h3>
+                        <h3><a href="/es/paises-apostilla/egipto/">Egipto</a></h3>
                         <p><strong>Dónde:</strong> Embajada de Egipto en Washington, D.C., o el consulado egipcio que cubre su zona.</p>
                         <p><strong>Bueno saber:</strong> Egipto pide la autenticación de la Secretaría de Estado y luego la del Departamento de Estado de EE. UU. antes de su propia legalización, además de una copia de cada documento original.</p>
                         <p><a href="https://egyptembassy.net/consular-services/legalization/personal-legalization-procedure/" target="_blank" rel="noopener noreferrer">Página oficial <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a></p>
                     </article>
                     <article class="lg-card" id="uae">
-                        <h3>Emiratos Árabes Unidos</h3>
+                        <h3><a href="/es/paises-apostilla/emiratos-arabes-unidos/">Emiratos Árabes Unidos</a></h3>
                         <p><strong>Dónde:</strong> Embajada de los EAU en Washington, D.C., o un consulado de los EAU (atestación).</p>
                         <p><strong>Bueno saber:</strong> Los documentos personales deben ser atestados por el Departamento de Estado de EE. UU. antes de que los EAU los atesten. Muchos empleadores y oficinas en los EAU piden además una atestación final del Ministerio de Relaciones Exteriores de los EAU. Los documentos de empresa tienen reglas adicionales.</p>
                         <p><a href="https://www.uae-embassy.org/visas-services/document-legalizations-authentication/general-information" target="_blank" rel="noopener noreferrer">Página oficial <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a></p>
                     </article>
                     <article class="lg-card" id="guinea-ecuatorial">
-                        <h3>Guinea Ecuatorial</h3>
+                        <h3><a href="/es/paises-apostilla/guinea-ecuatorial/">Guinea Ecuatorial</a></h3>
                         <p><strong>Dónde:</strong> Embajada de Guinea Ecuatorial en Washington, D.C., o su Consulado General en Houston.</p>
                         <p><strong>Bueno saber:</strong> Los documentos de EE. UU. deben ser legalizados por la embajada o el consulado de Houston para que tengan validez allá. El español es idioma oficial, así que pregunte si necesitan traducción al español.</p>
                         <p><a href="https://www.egembassydc.com/consular-services" target="_blank" rel="noopener noreferrer">Página oficial <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a></p>
                     </article>
                     <article class="lg-card" id="haiti">
-                        <h3>Haití</h3>
+                        <h3><a href="/es/paises-apostilla/haiti/">Haití</a></h3>
                         <p><strong>Dónde:</strong> Embajada de Haití en Washington, D.C., o un Consulado General de Haití.</p>
                         <p><strong>Bueno saber:</strong> El servicio consular de Haití solo legaliza documentos de EE. UU. que ya autenticó el Departamento de Estado de EE. UU. El orden normal: Notary Public, Secretaría de Estado, Departamento de Estado de EE. UU. y luego Haití.</p>
                         <p><a href="https://www.haiti.org/authentication-of-u-s-documents/" target="_blank" rel="noopener noreferrer">Página oficial <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a></p>
                     </article>
                     <article class="lg-card" id="kenya">
-                        <h3>Kenia</h3>
+                        <h3><a href="/es/paises-apostilla/kenia/">Kenia</a></h3>
                         <p><strong>Dónde:</strong> Embajada de Kenia en Washington, D.C.</p>
                         <p><strong>Bueno saber:</strong> Por lo general necesita primero la Secretaría de Estado y el Departamento de Estado de EE. UU. Algunas oficinas de Kenia piden además la autenticación del Ministerio de Relaciones Exteriores de Kenia.</p>
                         <p><a href="https://kenyaembassydc.org/" target="_blank" rel="noopener noreferrer">Página oficial <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a></p>
                     </article>
                     <article class="lg-card" id="nigeria">
-                        <h3>Nigeria</h3>
+                        <h3><a href="/es/paises-apostilla/nigeria/">Nigeria</a></h3>
                         <p><strong>Dónde:</strong> Embajada de Nigeria en Washington, D.C. (sección consular).</p>
                         <p><strong>Bueno saber:</strong> Los documentos estatales se autentican primero en la Secretaría de Estado, luego en el Departamento de Estado de EE. UU., y después la Embajada de Nigeria autentica el sello del Departamento de Estado.</p>
                         <p><a href="https://travel.state.gov/content/travel/en/legal/Judicial-Assistance-Country-Information/Nigeria.html" target="_blank" rel="noopener noreferrer">Página oficial <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a></p>
@@ -382,12 +389,25 @@
 
         <section class="lg-block lg-src" aria-labelledby="lg-src">
             <div class="container">
-                <h2 id="lg-src">Fuentes y aviso</h2>
+                <h2 id="lg-src">Fuentes</h2>
+                <p class="lg-asof">Información vigente al 25 de diciembre de 2026. Las leyes, tarifas y reglas de cada país pueden cambiar; confirmo los requisitos de su país de destino antes de empezar el trámite.</p>
+                <ol class="ap-cite">
+                    <li>Convenio del 5 de octubre de 1961 que suprime el requisito de legalización de los documentos públicos extranjeros (Convenio de la Apostilla de La Haya), 33 U.S.T. 883, 527 U.N.T.S. 189; vigente para Estados Unidos desde el 15 de octubre de 1981.</li>
+                    <li>Conferencia de La Haya de Derecho Internacional Privado (HCCH), Tabla de estado del Convenio de la Apostilla, revisada el 25 de diciembre de 2026. <a href="https://www.hcch.net/en/instruments/conventions/status-table/?cid=41" target="_blank" rel="noopener noreferrer">www.hcch.net</a></li>
+                    <li>Colo. Rev. Stat. § 24-21-534 (la Secretaría de Estado de Colorado puede emitir certificados o apostillas para actos notariales). <a href="https://leg.colorado.gov/sites/default/files/images/olls/crs2024-title-24.pdf" target="_blank" rel="noopener noreferrer">leg.colorado.gov</a></li>
+                    <li>Secretaría de Estado de Colorado, Apostillas y autenticaciones: un solo certificado de autenticación desde el 2 de abril de 2018. <a href="https://www.sos.state.co.us/pubs/apostilles/general.html" target="_blank" rel="noopener noreferrer">www.sos.state.co.us</a></li>
+                    <li>22 C.F.R. Parte 131 (certificados de autenticación del Departamento de Estado de EE. UU.). <a href="https://www.ecfr.gov/current/title-22/chapter-I/subchapter-N/part-131" target="_blank" rel="noopener noreferrer">www.ecfr.gov</a></li>
+                    <li>Departamento de Estado de EE. UU., Oficina de Autenticaciones. <a href="https://travel.state.gov/content/travel/en/replace-certify-docs/authenticate-your-document.html" target="_blank" rel="noopener noreferrer">travel.state.gov</a></li>
+                    <li>Catar: página oficial de legalización. <a href="https://www.mofa.gov.qa/en/consular-services/legalization" target="_blank" rel="noopener noreferrer">www.mofa.gov.qa</a></li>
+                    <li>Cuba: página oficial de legalización. <a href="https://misiones.cubaminrex.cu/en/usa/consular-services" target="_blank" rel="noopener noreferrer">misiones.cubaminrex.cu</a></li>
+                    <li>Egipto: página oficial de legalización. <a href="https://egyptembassy.net/consular-services/legalization/personal-legalization-procedure/" target="_blank" rel="noopener noreferrer">egyptembassy.net</a></li>
+                    <li>Emiratos Árabes Unidos: página oficial de legalización. <a href="https://www.uae-embassy.org/visas-services/document-legalizations-authentication/general-information" target="_blank" rel="noopener noreferrer">www.uae-embassy.org</a></li>
+                    <li>Guinea Ecuatorial: página oficial de legalización. <a href="https://www.egembassydc.com/consular-services" target="_blank" rel="noopener noreferrer">www.egembassydc.com</a></li>
+                    <li>Haití: página oficial de legalización. <a href="https://www.haiti.org/authentication-of-u-s-documents/" target="_blank" rel="noopener noreferrer">www.haiti.org</a></li>
+                    <li>Kenia: página oficial de legalización. <a href="https://kenyaembassydc.org/" target="_blank" rel="noopener noreferrer">kenyaembassydc.org</a></li>
+                    <li>Nigeria: página oficial de legalización. <a href="https://travel.state.gov/content/travel/en/legal/Judicial-Assistance-Country-Information/Nigeria.html" target="_blank" rel="noopener noreferrer">travel.state.gov</a></li>
+                </ol>
                 <p>Revisado el 25 de diciembre de 2026 con la Secretaría de Estado de Colorado, el Departamento de Estado de EE. UU. y las páginas oficiales de cada país enlazadas arriba. Las embajadas cambian sus reglas, tarifas y tiempos sin aviso, y la oficina que recibe su documento fija los requisitos finales. Esta página es información general, no asesoría legal.</p>
-                <ul>
-                    <li><a href="https://www.sos.state.co.us/pubs/apostilles/general.html" target="_blank" rel="noopener noreferrer">Secretaría de Estado de Colorado: apostillas y autenticaciones (en inglés)</a></li>
-                    <li><a href="https://travel.state.gov/content/travel/en/replace-certify-docs/authenticate-your-document.html" target="_blank" rel="noopener noreferrer">Departamento de Estado de EE. UU.: autenticar su documento (en inglés)</a></li>
-                </ul>
             </div>
         </section>
     </main>

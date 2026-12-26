@@ -183,6 +183,100 @@ NOTES = {
 
 N = len(COUNTRIES)
 
+
+def slugify(name):
+    s = fold(name).replace("&", "and")
+    out, prev = [], "-"
+    for ch in s:
+        if ch.isalnum():
+            out.append(ch); prev = ch
+        elif prev != "-":
+            out.append("-"); prev = "-"
+    return "".join(out).strip("-")
+
+
+# Countries that get their own "Does X accept apostilles?" page.
+# Members: date the Convention entered into force for that country (HCCH status table).
+MEMBER_PAGES = {
+    "Argentina": "1988-02-18", "Bolivia": "2018-05-07", "Chile": "2016-08-30", "Colombia": "2001-01-30",
+    "Costa Rica": "2011-12-14", "Dominican Republic": "2009-08-30", "Ecuador": "2005-04-02",
+    "El Salvador": "1996-05-31", "Guatemala": "2017-09-18", "Honduras": "2004-09-30", "Mexico": "1995-08-14",
+    "Nicaragua": "2013-05-14", "Panama": "1991-08-04", "Paraguay": "2014-08-30", "Peru": "2010-09-30",
+    "Spain": "1978-09-25", "Uruguay": "2012-10-14", "Venezuela": "1999-03-16",
+}
+US_EIF = "1981-10-15"
+# Non-members that get a page (English name -> Spanish name); details live in build_legalization_pages.py
+NONMEMBER_PAGES = {
+    "Cuba": "Cuba", "Equatorial Guinea": "Guinea Ecuatorial", "Haiti": "Haití", "Egypt": "Egipto",
+    "Nigeria": "Nigeria", "United Arab Emirates": "Emiratos Árabes Unidos", "Qatar": "Catar", "Kenya": "Kenia",
+}
+_ES_BY_EN = {c[0]: c[1] for c in COUNTRIES}
+_ES_BY_EN.update(NONMEMBER_PAGES)
+
+
+def page_href(en_name, lang):
+    """URL of a country's own page, or None if it has none."""
+    if en_name not in MEMBER_PAGES and en_name not in NONMEMBER_PAGES:
+        return None
+    if lang == "en":
+        return EN_PATH + slugify(en_name) + "/"
+    return ES_PATH + slugify(_ES_BY_EN[en_name]) + "/"
+
+
+MONTHS_ES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre",
+             "octubre", "noviembre", "diciembre"]
+MONTHS_EN = ["January", "February", "March", "April", "May", "June", "July", "August", "September",
+             "October", "November", "December"]
+
+
+def fmt_date(iso, lang):
+    y, m, d = (int(x) for x in iso.split("-"))
+    if lang == "en":
+        return f"{MONTHS_EN[m - 1]} {d}, {y}"
+    return f"{d} de {MONTHS_ES[m - 1]} de {y}"
+
+
+ECFR_131 = "https://www.ecfr.gov/current/title-22/chapter-I/subchapter-N/part-131"
+CO_SOS_URL = "https://www.sos.state.co.us/pubs/apostilles/general.html"
+CRS_534_URL = "https://leg.colorado.gov/sites/default/files/images/olls/crs2024-title-24.pdf"
+DOS_URL = "https://travel.state.gov/content/travel/en/replace-certify-docs/authenticate-your-document.html"
+
+
+def citations(lang, extra=None, include_dos=True):
+    """Numbered legal citations, with the date they were checked. extra = [(text, url)]"""
+    d = fmt_date(CHECKED["iso"], lang)
+    if lang == "en":
+        items = [
+            ("Convention of 5 October 1961 Abolishing the Requirement of Legalisation for Foreign Public Documents "
+             "(Hague Apostille Convention), 33 U.S.T. 883, 527 U.N.T.S. 189; in force for the United States since "
+             f"{fmt_date(US_EIF, 'en')}.", None),
+            (f"Hague Conference on Private International Law (HCCH), Status Table of the Apostille Convention, checked {d}.", HCCH_URL),
+            ("Colo. Rev. Stat. § 24-21-534 (the Colorado Secretary of State may issue certificates or apostilles for notarial acts).", CRS_534_URL),
+            ("Colorado Secretary of State, Apostilles and Authentications: one combined certificate of authentication since April 2, 2018.", CO_SOS_URL),
+        ]
+        if include_dos:
+            items += [("22 C.F.R. Part 131 (U.S. Department of State certificates of authentication).", ECFR_131),
+                      ("U.S. Department of State, Office of Authentications.", DOS_URL)]
+        head, note = "Sources", f"Information current as of {d}. Laws, fees and country rules can change; I confirm your destination's requirements before processing."
+    else:
+        items = [
+            ("Convenio del 5 de octubre de 1961 que suprime el requisito de legalización de los documentos públicos extranjeros "
+             "(Convenio de la Apostilla de La Haya), 33 U.S.T. 883, 527 U.N.T.S. 189; vigente para Estados Unidos desde el "
+             f"{fmt_date(US_EIF, 'es')}.", None),
+            (f"Conferencia de La Haya de Derecho Internacional Privado (HCCH), Tabla de estado del Convenio de la Apostilla, revisada el {d}.", HCCH_URL),
+            ("Colo. Rev. Stat. § 24-21-534 (la Secretaría de Estado de Colorado puede emitir certificados o apostillas para actos notariales).", CRS_534_URL),
+            ("Secretaría de Estado de Colorado, Apostillas y autenticaciones: un solo certificado de autenticación desde el 2 de abril de 2018.", CO_SOS_URL),
+        ]
+        if include_dos:
+            items += [("22 C.F.R. Parte 131 (certificados de autenticación del Departamento de Estado de EE. UU.).", ECFR_131),
+                      ("Departamento de Estado de EE. UU., Oficina de Autenticaciones.", DOS_URL)]
+        head, note = "Fuentes", f"Información vigente al {d}. Las leyes, tarifas y reglas de cada país pueden cambiar; confirmo los requisitos de su país de destino antes de empezar el trámite."
+    items += list(extra or [])
+    lis = "\n".join(
+        f'                    <li>{esc(txt)}' + (f' <a href="{u}" target="_blank" rel="noopener noreferrer">{u.split("//")[1].split("/")[0]}</a>' if u else "") + "</li>"
+        for txt, u in items)
+    return head, note, f'<ol class="ap-cite">\n{lis}\n                </ol>'
+
 T = {
     "en": {
         "lang": "en",
@@ -219,6 +313,10 @@ T = {
         "search_ph": "Type a country, for example Mexico",
         "search_none": "Not found. Check the spelling, or your country may not accept apostilles. Call or text me and I'll confirm what it requires.",
         "search_count": "{n} of {total} countries",
+        "ans_yes": "Yes. {name} accepts apostilles.",
+        "ans_more": "See what you need for {name}",
+        "asof": f"Current as of {CHECKED['en']}, per the official HCCH status table.",
+        "asof_link": "See sources",
         "terr_h2": "Territories that also accept apostilles",
         "terr_p": "These places accept apostilles through the country they belong to:",
         "not_h2": "Common countries that don't accept apostilles",
@@ -290,6 +388,10 @@ T = {
         "search_ph": "Escriba un país, por ejemplo México",
         "search_none": "No se encontró. Revise cómo lo escribió, o puede que su país no acepte la apostilla. Llámeme o escríbame y le confirmo qué necesita.",
         "search_count": "{n} de {total} países",
+        "ans_yes": "Sí. {name} acepta la apostilla.",
+        "ans_more": "Vea lo que necesita para {name}",
+        "asof": f"Vigente al {CHECKED['es']}, según la tabla oficial de la HCCH.",
+        "asof_link": "Ver fuentes",
         "terr_h2": "Territorios que también aceptan la apostilla",
         "terr_p": "Estos lugares aceptan la apostilla a través del país al que pertenecen:",
         "not_h2": "Países comunes que no aceptan la apostilla",
@@ -366,8 +468,12 @@ def build(lang):
         search = esc(fold(c[0] + " " + c[1]))
         cls = "ap-item" + (" ap-item--soon" if c[3] == "from_2027_02" else "")
         note_html = f' <span class="ap-note">{esc(note)}</span>' if note else ""
-        return f'<li class="{cls}" data-s="{search}"><i class="fas fa-check" aria-hidden="true"></i> <span>{esc(c[name_i])}</span>{note_html}</li>'
+        href = page_href(c[0], lang)
+        label = f'<a href="{href}">{esc(c[name_i])}</a>' if href else esc(c[name_i])
+        data_h = f' data-h="{href}"' if href else ""
+        return f'<li class="{cls}" data-s="{search}" data-n="{esc(c[name_i])}"{data_h}><i class="fas fa-check" aria-hidden="true"></i> <span>{label}</span>{note_html}</li>'
 
+    cite_head, cite_note, cite_html = citations(lang)
     url = BASE + t["path"]
     faq_ld = {
         "@context": "https://schema.org",
@@ -424,6 +530,13 @@ def build(lang):
 
     who_html = "\n".join(f"                    <li>{x}</li>" for x in t["who_items"])
     chips = lambda items: "\n".join(f'                    <li>{esc(x)}</li>' for x in items)
+
+    def link_chips(pairs):
+        out = []
+        for en_name, shown in pairs:
+            h = page_href(en_name, lang)
+            out.append(f'                    <li><a href="{h}">{esc(shown)}</a></li>' if h else f'                    <li>{esc(shown)}</li>')
+        return "\n".join(out)
 
     other_t = T[other]
     page = f'''<!DOCTYPE html>
@@ -508,7 +621,19 @@ def build(lang):
         .ap-who li {{ margin-bottom: 0.6rem; }}
         .ap-faq {{ display: grid; gap: 0.75rem; max-width: 860px; }}
         .ap-src {{ font-size: 0.925rem; }}
-        .ap-foot {{ padding: 2rem 0 3rem; border-top: 1px solid var(--border); font-size: 0.85rem; color: var(--muted); line-height: 1.6; }}
+        .ap-asof {{ font-size: 0.9rem; color: var(--muted); margin: 0 0 1rem; }}
+        .ap-asof .fas {{ color: var(--accent-text); margin-right: 0.3rem; }}
+        .ap-cite {{ line-height: 1.6; color: var(--text-2); padding-left: 1.4rem; max-width: 900px; }}
+        .ap-cite li {{ margin-bottom: 0.5rem; }}
+        .ap-answer {{ font-size: 1.1rem; font-weight: 600; color: var(--heading); padding: 0.9rem 1.1rem; border-left: 4px solid var(--accent); background: var(--surface); border-radius: var(--radius); max-width: 800px; margin: 0 0 1rem; }}
+        .ap-answer a {{ font-weight: 500; margin-left: 0.4rem; }}
+        .ap-list a {{ color: inherit; text-decoration: underline; text-decoration-color: var(--border-strong); text-underline-offset: 3px; }}
+        .ap-list a:hover {{ color: var(--accent-text); }}
+        .ap-chips a {{ color: inherit; text-decoration: none; }}
+        .ap-chips a:hover {{ color: var(--accent-text); }}
+        .ap-foot {{ padding: 2rem 0 3rem; font-size: 0.85rem; line-height: 1.6; color: var(--band-text); }}
+        .ap-foot a, .ap-foot strong {{ color: inherit; }}
+        .ap-foot a {{ text-decoration: underline; }}
         .ap-foot p {{ margin: 0 0 0.75rem; }}
         @media (max-width: 760px) {{
             .ap-qa {{ grid-template-columns: minmax(0, 1fr); }}
@@ -550,6 +675,7 @@ def build(lang):
                     <div><h3><i class="fas fa-building-columns" aria-hidden="true"></i>{t["qa_no_h"]}</h3><p>{t["qa_no_p"]}</p></div>
                     <div><h3><i class="fas fa-phone" aria-hidden="true"></i>{t["qa_me_h"]}</h3><p>{t["qa_me_p"]}</p></div>
                 </div>
+                <p class="ap-asof"><i class="fas fa-scale-balanced" aria-hidden="true"></i> {t["asof"]} <a href="#ap-src">{t["asof_link"]}</a></p>
                 <div class="ap-cta">
                     <a href="tel:+13035004122" class="btn btn-primary"><i class="fas fa-phone" aria-hidden="true"></i> {t["cta_call"]}</a>
                     <a href="{t["home"]}#document-shipping" class="btn btn-secondary">{t["cta_prices"]}</a>
@@ -562,7 +688,7 @@ def build(lang):
                 <h2 id="ap-es">{t["es_h2"]}</h2>
                 <p>{t["es_p"]}</p>
                 <ul class="ap-chips ap-chips--yes">
-{chips([c[name_i] for c in spanish])}
+{link_chips([(c[0], c[name_i]) for c in spanish])}
                 </ul>
                 <p class="ap-callout">{t["es_no"]}</p>
             </div>
@@ -576,6 +702,7 @@ def build(lang):
                     <input id="ap-q" type="search" placeholder="{esc(t["search_ph"])}" autocomplete="off" aria-describedby="ap-count">
                 </div>
                 <p class="ap-count" id="ap-count" aria-live="polite">{t["search_count"].format(n=N, total=N)}</p>
+                <p class="ap-answer" id="ap-ans" role="status" hidden></p>
                 <p class="ap-callout ap-none" id="ap-none">{t["search_none"]}</p>
                 <ul class="ap-list" id="ap-list">
 {chr(10).join("                    " + li(c) for c in countries)}
@@ -598,7 +725,7 @@ def build(lang):
                 <h2 id="ap-not">{t["not_h2"]}</h2>
                 <p>{t["not_p"]}</p>
                 <ul class="ap-chips ap-chips--no">
-{chips(NOT_MEMBERS[lang])}
+{link_chips(list(zip(NOT_MEMBERS["en"], NOT_MEMBERS[lang])))}
                 </ul>
                 <p>{t["not_more"]}</p>
             </div>
@@ -631,9 +758,10 @@ def build(lang):
 
         <section class="ap-block ap-src" aria-labelledby="ap-src">
             <div class="container">
-                <h2 id="ap-src">{t["src_h2"]}</h2>
+                <h2 id="ap-src">{cite_head}</h2>
+                <p class="ap-asof">{cite_note}</p>
+                {cite_html}
                 <p>{t["src_p"]}</p>
-                <p><a href="{HCCH_URL}" target="_blank" rel="noopener noreferrer">{t["src_link"]} <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a></p>
                 <div class="ap-cta">
                     <a href="tel:+13035004122" class="btn btn-primary"><i class="fas fa-phone" aria-hidden="true"></i> {t["cta_call"]}</a>
                     <a href="{t["home"]}" class="btn btn-secondary">{t["back"]}</a>
@@ -661,18 +789,35 @@ def build(lang):
         }});
         var q = document.getElementById('ap-q'), items = document.querySelectorAll('#ap-list li'),
             count = document.getElementById('ap-count'), none = document.getElementById('ap-none'),
-            tpl = {json.dumps(t["search_count"], ensure_ascii=False)}, total = items.length;
+            tpl = {json.dumps(t["search_count"], ensure_ascii=False)}, total = items.length,
+            ans = document.getElementById('ap-ans'), yesTpl = {json.dumps(t["ans_yes"], ensure_ascii=False)},
+            moreTpl = {json.dumps(t["ans_more"], ensure_ascii=False)};
         var fold = function (s) {{ return s.toLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g, ''); }};
-        if (q) q.addEventListener('input', function () {{
-            var v = fold(q.value.trim()), n = 0;
+        var run = function (push) {{
+            var raw = q.value.trim(), v = fold(raw), n = 0, last = null;
             items.forEach(function (li) {{
                 var show = !v || li.getAttribute('data-s').indexOf(v) !== -1;
                 li.style.display = show ? '' : 'none';
-                if (show) n++;
+                if (show) {{ n++; last = li; }}
             }});
             count.textContent = tpl.replace('{{n}}', n).replace('{{total}}', total);
-            none.style.display = n ? 'none' : 'block';
-        }});
+            none.style.display = (v && !n) ? 'block' : 'none';
+            if (v && n === 1) {{
+                var name = last.getAttribute('data-n'), h = last.getAttribute('data-h');
+                ans.textContent = yesTpl.replace('{{name}}', name);
+                if (h) {{ var a = document.createElement('a'); a.href = h; a.textContent = moreTpl.replace('{{name}}', name) + ' →'; ans.appendChild(a); }}
+                ans.hidden = false;
+            }} else {{ ans.hidden = true; }}
+            if (push && window.history && history.replaceState) {{
+                var u = new URL(location.href);
+                if (raw) u.searchParams.set('q', raw); else u.searchParams.delete('q');
+                history.replaceState(null, '', u.pathname + u.search + u.hash);
+            }}
+        }};
+        if (q) {{
+            q.addEventListener('input', function () {{ run(true); }});
+            try {{ var start = new URLSearchParams(location.search).get('q'); if (start) {{ q.value = start; run(false); }} }} catch (e) {{}}
+        }}
         try {{ localStorage.setItem('sqLang', '{lang}'); }} catch (e) {{}}
     }})();
     </script>
