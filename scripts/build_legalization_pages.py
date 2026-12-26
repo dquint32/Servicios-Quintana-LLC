@@ -136,9 +136,7 @@ T = {
         "countries_p": "The countries people ask about most. Requirements change, so always check the official link before you send anything.",
         "where": "Where", "notes": "Good to know", "official": "Official page",
         "tr_h2": "Translations",
-        "tr_p": ("Many embassies require a translation into their official language, and some want it attached before the authentications. "
-                 "I prepare certified <strong>Spanish ↔ English</strong> translations only, which covers documents for Cuba and Equatorial Guinea. "
-                 "For other languages, ask the embassy who can translate."),
+        "tr_p": ("Many embassies require a translation into their official language, and some want it attached before the authentications. I prepare certified <strong>Spanish ↔ English</strong> translations only, here in the United States. Some countries don't accept a translation made in the U.S.: they require it to be done or certified by an official translator from that country, or to be translated there. Before you order a translation, ask the embassy or the office receiving your document which kind it accepts."),
         "time_h2": "How long it takes",
         "time_p": ("Plan for several weeks. Each office has its own processing time, and the document travels between them. "
                    "Start early if you have a deadline, like a wedding, a job start date or a court date."),
@@ -210,9 +208,7 @@ T = {
         "countries_p": "Los países por los que más preguntan. Los requisitos cambian, así que siempre revise el enlace oficial antes de mandar algo.",
         "where": "Dónde", "notes": "Bueno saber", "official": "Página oficial",
         "tr_h2": "Traducciones",
-        "tr_p": ("Muchas embajadas exigen una traducción a su idioma oficial, y algunas la quieren adjunta antes de las autenticaciones. "
-                 "Yo preparo traducciones certificadas <strong>solo de español ↔ inglés</strong>, lo que cubre documentos para Cuba y Guinea Ecuatorial. "
-                 "Para otros idiomas, pregunte a la embajada quién puede traducir."),
+        "tr_p": ("Muchas embajadas exigen una traducción a su idioma oficial, y algunas la quieren adjunta antes de las autenticaciones. Yo preparo traducciones certificadas <strong>solo de español ↔ inglés</strong>, aquí en Estados Unidos. Algunos países no aceptan una traducción hecha en EE. UU.: exigen que la haga o la certifique un traductor oficial de ese país, o que se traduzca allá. Antes de pedir una traducción, pregunte a la embajada o a la oficina que va a recibir su documento qué tipo de traducción acepta."),
         "time_h2": "Cuánto tarda",
         "time_p": ("Calcule varias semanas. Cada oficina tiene su propio tiempo de trámite, y el documento viaja entre ellas. "
                    "Empiece con tiempo si tiene una fecha límite, como una boda, el inicio de un trabajo o una audiencia."),

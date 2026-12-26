@@ -231,8 +231,7 @@ T = {
             "<strong>Issued by another state</strong>: that state's Secretary of State. Ask me about the steps.",
         ],
         "tr_h2": "Translations",
-        "tr_p": ("Many countries ask for a translation along with the apostille. I prepare certified <strong>Spanish ↔ English</strong> translations only. "
-                 "Some countries require their own official translator, so confirm with the office that will receive your document."),
+        "tr_p": ("Many countries ask for a translation along with the apostille. I prepare certified <strong>Spanish ↔ English</strong> translations only, here in the United States. Some countries don't accept a translation made in the U.S.: they require it to be done or certified by an official translator from that country, such as a <em>perito traductor</em> in Mexico or a <em>traductor jurado</em> (sworn translator) in Spain, or to be translated there. Before you order a translation, confirm with the office that will receive your document which kind it accepts."),
         "faq_h2": "Frequently asked questions",
         "faq": [
             ("What is an apostille?",
@@ -303,8 +302,7 @@ T = {
             "<strong>Emitido por otro estado</strong>: la Secretaría de Estado de ese estado. Pregúnteme por los pasos.",
         ],
         "tr_h2": "Traducciones",
-        "tr_p": ("Muchos países piden una traducción junto con la apostilla. Yo preparo traducciones certificadas <strong>solo de español ↔ inglés</strong>. "
-                 "Algunos países exigen su propio traductor oficial, así que confirme con la oficina que va a recibir su documento."),
+        "tr_p": ("Muchos países piden una traducción junto con la apostilla. Yo preparo traducciones certificadas <strong>solo de español ↔ inglés</strong>, aquí en Estados Unidos. Algunos países no aceptan una traducción hecha en EE. UU.: exigen que la haga o la certifique un traductor oficial de ese país, por ejemplo un <em>perito traductor</em> en México o un <em>traductor jurado</em> en España, o que se traduzca allá. Antes de pedir una traducción, confirme con la oficina que va a recibir su documento qué tipo de traducción acepta."),
         "faq_h2": "Preguntas frecuentes",
         "faq": [
             ("¿Qué es una apostilla?",
