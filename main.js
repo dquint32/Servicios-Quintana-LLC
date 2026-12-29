@@ -203,6 +203,21 @@ const translations = {
         trust_4:          "<strong>Locally owned:</strong> serving the Denver Metro area since 2026.",
 
         // ── FAQ ──
+        // ── WEDDING OFFICIANT REFERRAL ──
+        wed_kicker: "Personal recommendation",
+        wed_h2: "Getting married? Meet the minister who officiated my wedding.",
+        wed_intro: "He's my friend, a fellow notary I work with, and an ordained wedding minister. He takes the time to know you first, so your ceremony sounds like the two of you.",
+        wed_s1: "<strong>Your story:</strong> he asks how you met and where you both come from",
+        wed_s2: "<strong>Personal words:</strong> a warm ceremony written about you as a couple",
+        wed_s3: "<strong>Your beliefs:</strong> a prayer if you want one, or none at all",
+        wed_s4: "<strong>Your language:</strong> English or Spanish",
+        wed_s5: "<strong>Every couple:</strong> all couples are welcome, including LGBTQ+ couples",
+        wed_quote: "“He officiated my own wedding, and I loved it.”",
+        wed_quote_by: "David Quintana",
+        wed_cta: "<a class=\"btn wedding-btn\" href=\"sms:+13035004122?&amp;body=Hi%20David%2C%20we%27re%20getting%20married%20and%20would%20like%20your%20friend%27s%20info%20for%20the%20ceremony.\"><i class=\"fas fa-comment-dots\" aria-hidden=\"true\"></i> Text me for his info</a><a class=\"btn wedding-btn-alt\" href=\"tel:+13035004122\"><i class=\"fas fa-phone\" aria-hidden=\"true\"></i> Call 303-500-4122</a>",
+        wed_note: "This is a referral. He works independently, and wedding ceremonies are not a Servicios Quintana service. You plan, book and pay directly with him.",
+        a11y_wed_list: "What he offers",
+
         faq_h2: "Common questions",
         faq_sub: "Straight answers about areas, languages, pricing and what I can and can't do.",
         faq_q1: "What areas do you serve?",
@@ -491,6 +506,21 @@ const translations = {
         trust_4:          "<strong>Negocio local:</strong> al servicio del área metropolitana de Denver desde 2026.",
 
         // ── FAQ ──
+        // ── WEDDING OFFICIANT REFERRAL ──
+        wed_kicker: "Recomendación personal",
+        wed_h2: "¿Se van a casar? Conozcan al ministro que ofició mi boda.",
+        wed_intro: "Es mi amigo, también es Notary Public y trabaja conmigo, y es ministro de bodas ordenado. Primero se toma el tiempo de conocerlos, para que la ceremonia hable de ustedes dos.",
+        wed_s1: "<strong>Su historia:</strong> les pregunta cómo se conocieron y de dónde viene cada uno",
+        wed_s2: "<strong>Palabras personales:</strong> una ceremonia cálida, escrita sobre ustedes como pareja",
+        wed_s3: "<strong>Sus creencias:</strong> con una oración si la desean, o sin ella",
+        wed_s4: "<strong>Su idioma:</strong> español o inglés",
+        wed_s5: "<strong>Todas las parejas:</strong> todas son bienvenidas, incluidas las parejas LGBTQ+",
+        wed_quote: "“Él ofició mi propia boda y me encantó.”",
+        wed_quote_by: "David Quintana",
+        wed_cta: "<a class=\"btn wedding-btn\" href=\"sms:+13035004122?&amp;body=Hola%20David%2C%20nos%20vamos%20a%20casar%20y%20queremos%20los%20datos%20de%20su%20amigo%20para%20la%20ceremonia.\"><i class=\"fas fa-comment-dots\" aria-hidden=\"true\"></i> Pídame sus datos</a><a class=\"btn wedding-btn-alt\" href=\"tel:+13035004122\"><i class=\"fas fa-phone\" aria-hidden=\"true\"></i> Llamar al 303-500-4122</a>",
+        wed_note: "Esta es una recomendación. Él trabaja de forma independiente y las ceremonias de boda no son un servicio de Servicios Quintana. Ustedes planean, reservan y pagan directamente con él.",
+        a11y_wed_list: "Lo que ofrece",
+
         faq_h2:  "Preguntas frecuentes",
         faq_sub: "Respuestas claras sobre áreas, idiomas, precios y lo que puedo y no puedo hacer.",
         faq_q1:  "¿En qué áreas ofrece servicio?",
